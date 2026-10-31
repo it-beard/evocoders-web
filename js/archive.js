@@ -2,7 +2,7 @@
 (function () {
     const ARCHIVE_DATA = {
         workshops: {
-            label: 'Воркшопы',
+            label: t('Воркшопы'),
             icon: 'fas fa-flask-vial',
             items: [
                 { year: 2026, date: '2026.10.01', title: 'Codebase RAG и JetBrains Air Context / Эдуард Гурский (JetBrains)' },
@@ -51,7 +51,7 @@
             ]
         },
         clubcalls: {
-            label: 'Созвоны',
+            label: t('Созвоны'),
             icon: 'fas fa-headset',
             items: [
                 { year: 2026, date: '2026.10.13', title: 'Созвон №43: новые модели Google и Meta для программирования, подписки vs API — где дешевле, выбор ИИ-агента и экономия за счёт смешивания моделей, когда агенты не могут договориться о спецификации, готовы ли агенты к большим кодовым базам, как измерять эффективность SDD, могут ли два человека с ИИ заменить команду разработки, метрики разработчиков (DORA, Kanban) и узкие места автоматизации, ИИ в техподдержке и клиенты через ChatGPT, ИИ в легаси на гигабайт кода, почему компании запрещают ИИ и кто отвечает за ошибки, почему разработчики ещё не освоили агентов, ИИ в образовании — учебники за $2000, обучение белорусских преподавателей, школы и учебные программы, запоминание или мышление, создание лекций и книг с ИИ, ИИ против маркетолога, неравный доступ к ИИ' },
@@ -111,7 +111,7 @@
             ]
         },
         interviews: {
-            label: 'Интервью',
+            label: t('Интервью'),
             icon: 'fas fa-microphone',
             items: [
                 { year: 2026, date: '2026.05.07', title: 'Глеб Моргачёв — co-creator и главный инженер Gonka Protocol: децентрализованный инференс открытых моделей' },
@@ -128,7 +128,7 @@
             ]
         },
         reviews: {
-            label: 'Обзоры',
+            label: t('Обзоры'),
             icon: 'fas fa-magnifying-glass-chart',
             items: [
                 { year: 2025, date: '2025.10.26', title: 'Обзор ИИ-браузеров GPT Atlas, Opera Neon и Strawberry' },
@@ -161,7 +161,7 @@
             ]
         },
         booksclub: {
-            label: 'Книжный клуб',
+            label: t('Книжный клуб'),
             icon: 'fas fa-book-open',
             items: [
                 { year: 2025, date: '2025.04.24', title: 'Обсуждение статьи «AI 2027»' },
@@ -184,7 +184,7 @@
             ]
         },
         lessons: {
-            label: 'Обучалки',
+            label: t('Обучалки'),
             icon: 'fas fa-chalkboard-user',
             items: [
                 { year: 2025, date: '2025.03.24', title: 'Устанавливаем GitHub Copilot и GitHub Copilot Chat в любую VSCode-based IDE' },
@@ -199,7 +199,7 @@
             ]
         },
         talks: {
-            label: 'Доклады',
+            label: t('Доклады'),
             icon: 'fas fa-person-chalkboard',
             items: [
                 { year: 2024, date: '2024.10.30', title: 'Влад Янченко — новый подход к созданию веб-приложений: agentic LLM-based webapps' },
@@ -249,7 +249,11 @@
 
     // Бейдж «Последнее событие» в hero — вычисляется из данных архива,
     // чтобы обновляться автоматически при синхронизации с базой знаний.
-    const MONTHS_RU = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+    const MONTHS = forms(t('января | февраля | марта | апреля | мая | июня | июля | августа | сентября | октября | ноября | декабря'));
+
+    function forms(str) {
+        return str.split('|').map(s => s.trim());
+    }
 
     function updateLatestEventBadge() {
         const el = document.getElementById('hero-latest-text');
@@ -262,26 +266,28 @@
         if (!latest) return;
         const [y, m, d] = latest.date.split('.').map(Number);
         const shortTitle = latest.title.split(':')[0].split(' / ')[0].trim();
-        el.textContent = `${shortTitle} — ${d} ${MONTHS_RU[m - 1]} ${y}`;
+        el.textContent = `${shortTitle} — ${d} ${MONTHS[m - 1]} ${y}`;
     }
 
     // Сводка архива — пересчитывается из данных, чтобы статичный абзац не устаревал.
-    function pluralRu(n, forms) {
+    // Формы «1 / 2–4 / 5+» подходят и русскому, и белорусскому: правило выбора у них общее.
+    function plural(n, str) {
+        const [one, few, many] = forms(str);
         const n10 = n % 10, n100 = n % 100;
-        if (n10 === 1 && n100 !== 11) return forms[0];
-        if (n10 >= 2 && n10 <= 4 && (n100 < 12 || n100 > 14)) return forms[1];
-        return forms[2];
+        if (n10 === 1 && n100 !== 11) return one;
+        if (n10 >= 2 && n10 <= 4 && (n100 < 12 || n100 > 14)) return few;
+        return many;
     }
 
     const CATEGORY_PLURALS = {
-        workshops: ['воркшоп', 'воркшопа', 'воркшопов'],
-        clubcalls: ['клубный созвон', 'клубных созвона', 'клубных созвонов'],
-        latecoffee: ['выпуск Late Coffee', 'выпуска Late Coffee', 'выпусков Late Coffee'],
-        interviews: ['интервью', 'интервью', 'интервью'],
-        reviews: ['обзор', 'обзора', 'обзоров'],
-        booksclub: ['встреча книжного клуба', 'встречи книжного клуба', 'встреч книжного клуба'],
-        lessons: ['обучалка', 'обучалки', 'обучалок'],
-        talks: ['доклад', 'доклада', 'докладов']
+        workshops: t('воркшоп | воркшопа | воркшопов'),
+        clubcalls: t('клубный созвон | клубных созвона | клубных созвонов'),
+        latecoffee: t('выпуск Late Coffee | выпуска Late Coffee | выпусков Late Coffee'),
+        interviews: t('интервью | интервью | интервью'),
+        reviews: t('обзор | обзора | обзоров'),
+        booksclub: t('встреча книжного клуба | встречи книжного клуба | встреч книжного клуба'),
+        lessons: t('обучалка | обучалки | обучалок'),
+        talks: t('доклад | доклада | докладов')
     };
 
     function updateArchiveSummary() {
@@ -291,10 +297,14 @@
         const parts = TAB_ORDER.map(key => {
             const count = ARCHIVE_DATA[key].items.length;
             total += count;
-            return `<strong>${count} ${pluralRu(count, CATEGORY_PLURALS[key])}</strong>`;
+            return `<strong>${count} ${plural(count, CATEGORY_PLURALS[key])}</strong>`;
         });
         const last = parts.pop();
-        el.innerHTML = `С 2024 года в архиве: ${parts.join(', ')} и ${last} — всего <strong>${total} ${pluralRu(total, ['запись', 'записи', 'записей'])}</strong>.`;
+        el.innerHTML = t('С 2024 года в архиве: {list} и {last} — всего {total}.', {
+            list: parts.join(', '),
+            last,
+            total: `<strong>${total} ${plural(total, t('запись | записи | записей'))}</strong>`
+        });
     }
 
     document.addEventListener('DOMContentLoaded', () => {

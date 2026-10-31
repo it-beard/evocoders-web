@@ -199,6 +199,74 @@ header .header-row {
     transform: translateY(-1px);
 }
 
+/* Language switcher: РУС / БЕЛ. margin-left:auto keeps it next to the buy button
+   when the section nav is hidden on narrow screens */
+.lang-switch {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+.lang-switch a {
+    color: var(--text-white);
+    text-decoration: none;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.9rem;
+    letter-spacing: 0.06em;
+    padding: 4px 6px;
+    border: 1px solid transparent;
+    opacity: 0.65;
+    transition: color 0.2s ease, opacity 0.2s ease, text-shadow 0.2s ease;
+    white-space: nowrap;
+}
+
+.lang-switch a:hover {
+    color: var(--text-primary);
+    opacity: 1;
+    text-shadow: 0 0 8px var(--retro-cyan);
+}
+
+.lang-switch a[aria-current="page"] {
+    color: var(--text-primary);
+    opacity: 1;
+    border-color: var(--border-color);
+}
+
+/* Second copy of the switcher at the top of the hero. On phones the header row is
+   already full (logo + buy button), so the header copy hides and this one shows
+   as a small segmented control that scrolls away with the page */
+.lang-switch-hero { display: none; }
+
+@media (max-width: 560px) {
+    header .lang-switch { display: none; }
+
+    .lang-switch-hero {
+        display: inline-flex;
+        gap: 0;
+        margin: -34px auto 26px;
+        padding: 3px;
+        border: 1px solid var(--border-color);
+        background: rgba(10, 14, 39, 0.85);
+        box-shadow: 0 0 12px rgba(157, 76, 237, 0.3);
+    }
+
+    .lang-switch-hero a {
+        min-width: 56px;
+        padding: 5px 12px;
+        font-size: 0.9rem;
+        text-align: center;
+        border: none;
+    }
+
+    .lang-switch-hero a[aria-current="page"] {
+        background: var(--retro-purple);
+        color: var(--retro-darker);
+        text-shadow: none;
+    }
+}
+
 /* Anchor offset so sticky header doesn't cover section titles */
 section[id] {
     scroll-margin-top: 90px;
@@ -3023,4 +3091,12 @@ footer i.battle-city {
 .archive .archive-summary strong {
     color: var(--text-primary);
     font-weight: 700;
+}
+
+/* Narrow phones: logo + buy button were 10–20px wider than the screen
+   (the Belarusian «Далучыцца» is a bit longer than «Вступить») */
+@media (max-width: 400px) {
+    header .terminal-title { font-size: 1.05rem; }
+    header .header-row { gap: 8px; }
+    .header-buy { padding: 7px 9px; }
 }

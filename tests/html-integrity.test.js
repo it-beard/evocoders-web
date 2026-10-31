@@ -1,10 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import path from 'node:path';
 import { parseStatic } from './helpers/dom.js';
 import { ROOT, repoFile, readRepoFile } from './helpers/paths.js';
 
-const PAGES = ['index.html', 'rules.html'];
+// be/* собирает scripts/build-i18n.js — проверяем их наравне с русскими
+const PAGES = ['index.html', 'rules.html', 'be/index.html', 'be/rules.html'];
 const docs = Object.fromEntries(PAGES.map((p) => [p, parseStatic(p)]));
 const norm = (s) => s.replace(/ /g, ' ').replace(/\s+/g, ' ').trim();
 
@@ -32,7 +34,9 @@ for (const page of PAGES) {
 
         assert.ok(refs.length > 0, 'локальных ссылок не найдено — селектор устарел?');
         for (const ref of refs) {
-            assert.ok(fs.existsSync(repoFile(ref)), `${page}: нет файла ${ref}`);
+            // путь считается от папки страницы: из be/ стили лежат в ../css
+            const target = path.join(path.dirname(page), ref.split(/[?#]/)[0]);
+            assert.ok(fs.existsSync(repoFile(target)), `${page}: нет файла ${ref}`);
         }
     });
 }
@@ -62,13 +66,14 @@ test('index.html подключает скрипты в рабочем поря�
         .filter((s) => s.startsWith('js/'));
 
     assert.deepEqual(srcs, [
+        'js/i18n.js',
         'js/gameOfLife.js',
         'js/battleCitySounds.js',
         'js/battleCity.js',
         'js/battleCityLauncher.js',
         'js/archive.js',
         'js/main.js'
-    ], 'battleCity.js должен идти после звуков, launcher — после игры, main.js — последним');
+    ], 'i18n.js — первым (остальные зовут t()), battleCity.js — после звуков, launcher — после игры, main.js — последним');
 });
 
 const CAROUSELS = [
@@ -160,14 +165,14 @@ test('sitemap.xml перечисляет существующие страниц
     assert.ok(locs.length > 0);
 
     for (const loc of locs) {
-        const rel = loc.replace('https://evocoders.ai/', '') || 'index.html';
+        const rel = loc.replace('https://evocoders.ai/', '').replace(/(^|\/)$/, '$1index.html');
         assert.ok(fs.existsSync(repoFile(rel)), `sitemap ссылается на несуществующий ${rel}`);
     }
     for (const [, date] of xml.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)) {
         assert.match(date, /^\d{4}-\d{2}-\d{2}$/, 'lastmod должен быть в формате YYYY-MM-DD');
     }
     for (const page of PAGES) {
-        const expected = page === 'index.html' ? 'https://evocoders.ai/' : `https://evocoders.ai/${page}`;
+        const expected = 'https://evocoders.ai/' + page.replace(/(^|\/)index\.html$/, '$1');
         assert.ok(locs.includes(expected), `${page} не попал в sitemap`);
     }
 });

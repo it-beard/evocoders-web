@@ -48,7 +48,9 @@ function runScriptFile(window, name) {
 
 /**
  * Поднимает реальный index.html в jsdom и выполняет указанные скрипты
- * в том же порядке, в каком их подключает страница.
+ * в том же порядке, в каком их подключает страница. js/i18n.js идёт первым
+ * всегда, как и на странице: без него не определена t(), через которую
+ * остальные скрипты получают свои тексты.
  *
  * jsdom успевает выстрелить своим DOMContentLoaded до того, как мы подгрузим
  * скрипты, поэтому событие диспатчим вручную — ровно один раз.
@@ -59,7 +61,7 @@ export async function loadPage({ file = 'index.html', scripts = [], reduceMotion
     virtualConsole.on('jsdomError', (err) => jsErrors.push(err));
 
     const dom = new JSDOM(readRepoFile(file), {
-        url: 'https://evocoders.ai/',
+        url: 'https://evocoders.ai/' + file.replace(/(^|\/)index\.html$/, '$1'),
         runScripts: 'dangerously',
         pretendToBeVisual: true,
         virtualConsole
@@ -84,7 +86,7 @@ export async function loadPage({ file = 'index.html', scripts = [], reduceMotion
         dispatchEvent() { return false; }
     });
 
-    for (const name of scripts) runScriptFile(window, name);
+    for (const name of ['i18n.js', ...scripts.filter((s) => s !== 'i18n.js')]) runScriptFile(window, name);
 
     window.document.dispatchEvent(new window.Event('DOMContentLoaded', { bubbles: true }));
 

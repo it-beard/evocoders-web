@@ -1188,15 +1188,15 @@ class BattleCity {
         ui.className = 'battle-city-ui';
         ui.innerHTML = `
             <div class="bc-stats">
-                <div class="bc-stat">УР: <span id="bc-level">${this.currentLevel}</span></div>
-                <div class="bc-stat">ОЧКИ: <span id="bc-score">${this.score}</span></div>
-                <div class="bc-stat">ЖИЗНИ: <span id="bc-lives">${this.lives}</span></div>
-                <div class="bc-stat">ВРАГИ: <span id="bc-enemies">${TOTAL_ENEMIES}</span> | УБ: <span id="bc-killed">0</span></div>
-                <div class="bc-stat">РЕКОРД: <span id="bc-best">${this.getBestScore()}</span></div>
-                <div class="bc-stat bc-sound-toggle" id="bc-sound-toggle">🔊 ЗВУК ВКЛ</div>
+                <div class="bc-stat">${t('УР')}: <span id="bc-level">${this.currentLevel}</span></div>
+                <div class="bc-stat">${t('ОЧКИ')}: <span id="bc-score">${this.score}</span></div>
+                <div class="bc-stat">${t('ЖИЗНИ')}: <span id="bc-lives">${this.lives}</span></div>
+                <div class="bc-stat">${t('ВРАГИ')}: <span id="bc-enemies">${TOTAL_ENEMIES}</span> | ${t('УБ')}: <span id="bc-killed">0</span></div>
+                <div class="bc-stat">${t('РЕКОРД')}: <span id="bc-best">${this.getBestScore()}</span></div>
+                <div class="bc-stat bc-sound-toggle" id="bc-sound-toggle">${t('🔊 ЗВУК ВКЛ')}</div>
             </div>
             <div class="bc-controls">
-                <div class="bc-help">WASD/Стрелки — движение, ПРОБЕЛ — огонь, P — пауза, R — рестарт (на паузе)</div>
+                <div class="bc-help">${t('WASD/Стрелки — движение, ПРОБЕЛ — огонь, P — пауза, R — рестарт (на паузе)')}</div>
             </div>
             <div class="bc-mobile-controls" id="bc-mobile-controls">
                 <div class="bc-dpad">
@@ -1206,9 +1206,9 @@ class BattleCity {
                     <button class="bc-btn bc-right" data-dir="right">►</button>
                 </div>
                 <div class="bc-action-btns">
-                    <button class="bc-btn bc-fire" data-action="fire">ОГОНЬ</button>
-                    <button class="bc-btn bc-pause" data-action="pause">ПАУЗА</button>
-                    <button class="bc-btn bc-restart" id="bc-restart-btn" style="display: none;">РЕСТАРТ</button>
+                    <button class="bc-btn bc-fire" data-action="fire">${t('ОГОНЬ')}</button>
+                    <button class="bc-btn bc-pause" data-action="pause">${t('ПАУЗА')}</button>
+                    <button class="bc-btn bc-restart" id="bc-restart-btn" style="display: none;">${t('РЕСТАРТ')}</button>
                 </div>
             </div>
         `;
@@ -1217,7 +1217,7 @@ class BattleCity {
         const soundToggle = document.getElementById('bc-sound-toggle');
         soundToggle.addEventListener('click', () => {
             const enabled = this.sounds.toggle();
-            soundToggle.textContent = enabled ? '🔊 ЗВУК ВКЛ' : '🔇 ЗВУК ВЫКЛ';
+            soundToggle.textContent = enabled ? t('🔊 ЗВУК ВКЛ') : t('🔇 ЗВУК ВЫКЛ');
         });
 
         this.initMobileControls(ui);
@@ -1294,19 +1294,19 @@ class BattleCity {
         }
         if (this.state === 'victory') {
             this.drawField(ctx);
-            this.drawOverlay(ctx, 'ПОБЕДА!', 'Игра пройдена! R — сыграть ещё', '#00ff41');
+            this.drawOverlay(ctx, t('ПОБЕДА!'), t('Игра пройдена! R — сыграть ещё'), '#00ff41');
             return;
         }
         if (this.state === 'gameoverScreen') {
             this.drawField(ctx);
-            this.drawOverlay(ctx, 'КОНЕЦ ИГРЫ', 'R или РЕСТАРТ — попробовать снова', '#ff3355');
+            this.drawOverlay(ctx, t('КОНЕЦ ИГРЫ'), t('R или РЕСТАРТ — попробовать снова'), '#ff3355');
             return;
         }
 
         this.drawField(ctx);
 
         if (this.state === 'transition') {
-            this.drawOverlay(ctx, `УРОВЕНЬ ${this.currentLevel}`, 'ПРОЙДЕН!', '#00f5d4');
+            this.drawOverlay(ctx, t('УРОВЕНЬ {n}', { n: this.currentLevel }), t('ПРОЙДЕН!'), '#00f5d4');
         } else if (this.state === 'gameover') {
             // GAME OVER rises from the bottom of the field, like the original
             const progress = clamp(this.stateTimer / 2, 0, 1);
@@ -1322,12 +1322,12 @@ class BattleCity {
                 ctx.fillStyle = '#ffb300';
                 ctx.font = '24px "Press Start 2P", monospace';
                 ctx.textAlign = 'center';
-                ctx.fillText('ПАУЗА', FIELD / 2, FIELD / 2 - 10);
+                ctx.fillText(t('ПАУЗА'), FIELD / 2, FIELD / 2 - 10);
             }
             ctx.fillStyle = '#00ff41';
             ctx.font = '10px "Press Start 2P", monospace';
             ctx.textAlign = 'center';
-            ctx.fillText('P — продолжить, R — рестарт', FIELD / 2, FIELD / 2 + 26);
+            ctx.fillText(t('P — продолжить, R — рестарт'), FIELD / 2, FIELD / 2 + 26);
         }
     }
 
@@ -1337,7 +1337,7 @@ class BattleCity {
         ctx.fillStyle = '#000';
         ctx.font = '18px "Press Start 2P", monospace';
         ctx.textAlign = 'center';
-        ctx.fillText(`УРОВЕНЬ ${this.currentLevel}`, FIELD / 2, FIELD / 2 + 6);
+        ctx.fillText(t('УРОВЕНЬ {n}', { n: this.currentLevel }), FIELD / 2, FIELD / 2 + 6);
     }
 
     drawOverlay(ctx, title, subtitle, color) {

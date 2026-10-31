@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<!--
+    Згенеравана scripts/build-i18n.js з ru-старонкі і i18n/be.md.
+    Не рэдагуй уручную: правь пераклад у i18n/be.md і запусці «npm run build:i18n».
+-->
+<html lang="be"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Эвалюцыя Кода - закрыты клуб пра ШІ ў праграмаванні</title>
+    <meta name="description" content="Закрыты клуб распрацоўшчыкаў пра ШІ: курсы, супольнасць 700+, дайджэсты, інструменты і падзеі. Прапампуй прадуктыўнасць і навыкі працы з AI.">
+    <meta name="keywords" content="Эвалюцыя Кода, AI, ШІ, распрацоўка, супольнасць, курсы, прадуктыўнасць, нейрасеткі">
+    <meta name="robots" content="index,follow">
+    <link rel="canonical" href="https://evocoders.ai/be/">
+    <link rel="alternate" hreflang="ru" href="https://evocoders.ai/">
+    <link rel="alternate" hreflang="be" href="https://evocoders.ai/be/">
+    <link rel="alternate" hreflang="x-default" href="https://evocoders.ai/">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="be_BY">
+    <meta property="og:title" content="Эвалюцыя Кода — закрыты клуб пра ШІ ў праграмаванні">
+    <meta property="og:description" content="700+ распрацоўшчыкаў і інжынераў, якія павышаюць прадуктыўнасць з дапамогай AI-інструментаў.">
+    <meta property="og:url" content="https://evocoders.ai/be/">
+    <meta property="og:site_name" content="Эвалюцыя Кода">
+    <meta property="og:image" content="https://evocoders.ai/images/thumbnail.jpg">
+    <meta property="og:image:secure_url" content="https://evocoders.ai/images/thumbnail.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1000">
+    <meta property="og:image:height" content="540">
+    <meta property="og:image:alt" content="Эвалюцыя Кода - Закрыты клуб распрацоўшчыкаў пра ШІ">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://evocoders.ai/images/thumbnail.jpg">
+    <meta name="twitter:title" content="Эвалюцыя Кода — закрыты клуб пра ШІ ў праграмаванні">
+    <meta name="twitter:description" content="Супольнасць 700+ распрацоўшчыкаў. Курсы па ШІ, дайджэсты, інструменты, падзеі і падтрымка.">
+    <meta name="theme-color" content="#0a0e27">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧬</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&amp;family=Press+Start+2P&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/battleCity.css">
+
+    <!-- Google tag (gtag.js) -->
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-XQ7HP36MQF"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-XQ7HP36MQF');
+    </script>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Эвалюцыя Кода",
+        "url": "https://evocoders.ai/",
+        "logo": "https://evocoders.ai/images/thumbnail.jpg",
+        "description": "Закрыты клуб распрацоўшчыкаў пра ШІ ў праграмаванні: курсы, воркшопы, дайджэсты, супольнасць 700+ інжынераў.",
+        "founder": {
+            "@type": "Person",
+            "name": "Лекс Картыннік",
+            "url": "https://itbeard.com"
+        },
+        "sameAs": [
+            "https://youtube.com/@evocoders",
+            "https://telegram.me/evocoders"
+        ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": "Падпіска на клуб «Эвалюцыя Кода»",
+        "description": "Доступ да закрытай супольнасці 700+ інжынераў, 3 курсаў, запісаў воркшопаў і сазвонаў, навінавых дайджэстаў, каталога 450+ AI-інструментаў і клубных ШІ-ботаў.",
+        "image": "https://evocoders.ai/images/thumbnail.jpg",
+        "url": "https://evocoders.ai/",
+        "brand": {
+            "@type": "Brand",
+            "name": "Эвалюцыя Кода"
+        },
+        "offers": [
+            {
+                "@type": "Offer",
+                "name": "Падпіска на месяц",
+                "price": "14",
+                "priceCurrency": "EUR",
+                "url": "https://web.tribute.tg/l/ge",
+                "availability": "https://schema.org/InStock"
+            },
+            {
+                "@type": "Offer",
+                "name": "Падпіска на год (2 месяцы ў падарунак)",
+                "price": "140",
+                "priceCurrency": "EUR",
+                "url": "https://web.tribute.tg/l/ge",
+                "availability": "https://schema.org/InStock"
+            }
+        ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "Я толькі пачаў працаваць з ШІ — ці не рана далучацца?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Не рана, наадварот. У клубе тры структураваныя курсы: «Базавая тэорыя» (5 узроўняў — ад пачаткоўца да Horizons), «Асновы праграмавання з ШІ» і «Мадэлі для распрацоўкі». Ты хутка зразумееш, што да чаго, а чат і сазвоны дапамогуць не адстаць ад практыкаў."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Дзе знаходзіцца клуб? На якой платформе?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Аснова — закрытая Telegram-група з тэматычнымі чатамі. Воркшопы і сазвоны праходзяць анлайн з запісам у архіў. Курсы і пошук па базе ведаў — на ўласнай платформе. Клубныя ШІ-боты жывуць проста ў Telegram. Адзін уліковы запіс, адна падпіска — доступ да ўсяго."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Чым клуб адрозніваецца ад бясплатных каналаў і чатаў пра ШІ?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Бясплатныя каналы — гэта плынь навін. У нас — структураваны кантэнт (курсы, дайджэсты, агляды), рэгулярныя воркшопы ад практыкаў з запісамі, тэматычныя чаты, пошук па базе ведаў і ўласныя ШІ-боты. І галоўнае — 700+ інжынераў, у якіх можна спытаць парады па сваёй задачы."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Што, калі я прапушчу воркшоп ці сазвон?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Усе воркшопы, інтэрв’ю і сазвоны запісваюцца і застаюцца даступнымі ўдзельнікам у любы час. Плюс да іх выходзяць допісы з кароткім зместам і ключавымі спасылкамі."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Гэта не «вайбкодынг» для прыгожых дэмак?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Не. У клубе — практыкі з production-досведам: інжынеры з AWS, JetBrains, App in the Air, заснавальнікі стартапаў. Тэмы — ад RAG над кодавай базай і spec-driven development да enterprise-укаранення ШІ-пайплайнаў і архітэктуры агентаў."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Ці можна памацаць клуб перад купляй?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Так. Частка кантэнту публікуецца адкрыта: YouTube-канал з воркшопамі і інтэрв’ю, Telegram-канал з анонсамі і навінамі. У архіве кантэнту на сайце можна пагартаць, якія тэмы мы разбіралі за 3 гады."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Я не распрацоўшчык — я тэсціроўшчык, дызайнер ці PM. Ці падыдзе?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Так, калі ты пішаш ці хочаш пісаць код у пары з ШІ. У нас ужо ёсць удзельнікі з тэсціравання, дызайну, прадактаў і аналітыкі. Галоўнае — інжынерны склад розуму і цікавасць да таго, як ШІ мяняе працу з кодам."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Што ўваходзіць у падпіску?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Доступ да ўсіх тэматычных чатаў у закрытай Telegram-групе, да 3 курсаў і запісаў усіх воркшопаў, інтэрв’ю і сазвонаў, да навінавых дайджэстаў 2 разы на месяц, да базы ведаў з пошукам, да каталога 450+ інструментаў і да клубных ШІ-ботаў."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Як аплаціць падпіску?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Аплата праз сэрвіс Tribute і яго афіцыйнага Telegram-бота. Прымаюцца банкаўскія карткі, Apple Pay, Google Pay і крыпта. Клуб даступны з любой краіны свету. Падпіску можна скасаваць адным клікам у любы момант — доступ захаваецца да канца аплачанага перыяду."
+                }
+            }
+        ]
+    }
+    </script>
+<script>window.EVO_I18N = {
+    "УР": "УЗР",
+    "ОЧКИ": "АЧКІ",
+    "ЖИЗНИ": "ЖЫЦЦІ",
+    "ВРАГИ": "ВОРАГІ",
+    "УБ": "ЗАБ",
+    "РЕКОРД": "РЭКОРД",
+    "🔊 ЗВУК ВКЛ": "🔊 ГУК УКЛ",
+    "WASD/Стрелки — движение, ПРОБЕЛ — огонь, P — пауза, R — рестарт (на паузе)": "WASD/Стрэлкі — рух, ПРАБЕЛ — агонь, P — паўза, R — рэстарт (на паўзе)",
+    "ОГОНЬ": "АГОНЬ",
+    "ПАУЗА": "ПАЎЗА",
+    "РЕСТАРТ": "РЭСТАРТ",
+    "🔇 ЗВУК ВЫКЛ": "🔇 ГУК ВЫКЛ",
+    "ПОБЕДА!": "ПЕРАМОГА!",
+    "Игра пройдена! R — сыграть ещё": "Гульня пройдзена! R — згуляць яшчэ",
+    "КОНЕЦ ИГРЫ": "КАНЕЦ ГУЛЬНІ",
+    "R или РЕСТАРТ — попробовать снова": "R або РЭСТАРТ — паспрабаваць зноў",
+    "УРОВЕНЬ {n}": "УЗРОВЕНЬ {n}",
+    "ПРОЙДЕН!": "ПРОЙДЗЕНЫ!",
+    "P — продолжить, R — рестарт": "P — працягнуць, R — рэстарт",
+    "Воркшопы": "Воркшопы",
+    "Созвоны": "Сазвоны",
+    "Интервью": "Інтэрв’ю",
+    "Обзоры": "Агляды",
+    "Книжный клуб": "Кніжны клуб",
+    "Обучалки": "Навучалкі",
+    "Доклады": "Даклады",
+    "января | февраля | марта | апреля | мая | июня | июля | августа | сентября | октября | ноября | декабря": "студзеня | лютага | сакавіка | красавіка | мая | чэрвеня | ліпеня | жніўня | верасня | кастрычніка | лістапада | снежня",
+    "воркшоп | воркшопа | воркшопов": "воркшоп | воркшопы | воркшопаў",
+    "клубный созвон | клубных созвона | клубных созвонов": "клубны сазвон | клубныя сазвоны | клубных сазвонаў",
+    "выпуск Late Coffee | выпуска Late Coffee | выпусков Late Coffee": "выпуск Late Coffee | выпускі Late Coffee | выпускаў Late Coffee",
+    "интервью | интервью | интервью": "інтэрв’ю | інтэрв’ю | інтэрв’ю",
+    "обзор | обзора | обзоров": "агляд | агляды | аглядаў",
+    "встреча книжного клуба | встречи книжного клуба | встреч книжного клуба": "сустрэча кніжнага клуба | сустрэчы кніжнага клуба | сустрэч кніжнага клуба",
+    "обучалка | обучалки | обучалок": "навучалка | навучалкі | навучалак",
+    "доклад | доклада | докладов": "даклад | даклады | дакладаў",
+    "С 2024 года в архиве: {list} и {last} — всего {total}.": "З 2024 года ў архіве: {list} і {last} — усяго {total}.",
+    "запись | записи | записей": "запіс | запісы | запісаў",
+    "Эволюция Кода": "Эвалюцыя Кода"
+};</script>
+</head>
+
+<body>
+    <header>
+        <div class="container header-row">
+            <div class="logo terminal-title">
+                <span class="prompt blink">&gt;</span>
+                <span class="typed"></span>
+                <span class="cursor" aria-hidden="true">_</span>
+            </div>
+            <nav class="header-nav" aria-label="Раздзелы">
+                <a href="#benefits">Што дае</a>
+                <a href="#speakers">Спікеры</a>
+                <a href="#archive">Архіў</a>
+                <a href="#reviews">Водгукі</a>
+                <a href="#faq">FAQ</a>
+            </nav>
+            <nav class="lang-switch" aria-label="Мова сайта">
+                <a href="../" hreflang="ru" lang="ru" translate="no" title="Русский">РУС</a>
+                <a href="./" hreflang="be" lang="be" translate="no" title="Беларуская" aria-current="page">БЕЛ</a>
+            </nav>
+            <a href="https://web.tribute.tg/l/ge?utm_source=evocoders_landing&amp;utm_medium=web&amp;utm_content=header" class="header-buy" target="_blank" rel="noopener noreferrer">
+                <span class="header-buy-price">€14</span>
+                <span class="header-buy-label">Далучыцца</span>
+            </a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <!-- На телефонах в шапке нет места: там прячем переключатель языка и показываем этот -->
+            <nav class="lang-switch lang-switch-hero" aria-label="Мова сайта">
+                <a href="../" hreflang="ru" lang="ru" translate="no" title="Русский">РУС</a>
+                <a href="./" hreflang="be" lang="be" translate="no" title="Беларуская" aria-current="page">БЕЛ</a>
+            </nav>
+            <p class="hero-tagline">[&nbsp;ШІ&nbsp;+&nbsp;КОД&nbsp;=&nbsp;LEVEL&nbsp;🆙&nbsp;]</p>
+
+            <h1 class="hero-title">Закрыты клуб<br>пра <span class="hero-accent">ШІ ў праграмаванні</span></h1>
+
+            <p class="hero-pitch">Тут практыкі дзеляцца досведам, а&nbsp;не пераказваюць навіны. Воркшопы, курсы, агляды інструментаў і&nbsp;моцная супольнасць&nbsp;— каб трымаць руку на пульсе AI без выгарання.</p>
+
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <span class="hero-stat-num">700+</span>
+                    <span class="hero-stat-lbl">інжынераў</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="hero-stat-num">200+</span>
+                    <span class="hero-stat-lbl">гадзін кантэнту</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="hero-stat-num">450+</span>
+                    <span class="hero-stat-lbl">інструментаў</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="hero-stat-num">€14</span>
+                    <span class="hero-stat-lbl">на&nbsp;месяц</span>
+                </div>
+            </div>
+
+            <div class="hero-cta">
+                <a href="https://web.tribute.tg/l/ge?utm_source=evocoders_landing&amp;utm_medium=web&amp;utm_content=hero" class="btn">Далучыцца да клуба</a>
+                <a href="#benefits" class="btn secondary">Што ўнутры ↓</a>
+            </div>
+
+            <p class="hero-latest">
+                <span class="hero-latest-dot" aria-hidden="true"></span>
+                Апошняя падзея: <span id="hero-latest-text">Late Coffee №4 — 22 кастрычніка 2026</span>
+            </p>
+
+            <p class="hero-audience">Для распрацоўшчыкаў, інжынераў, тэсціроўшчыкаў, дызайнераў&nbsp;— усіх, хто піша ці хоча пісаць код у&nbsp;пары з&nbsp;ШІ.</p>
+
+            <p class="hero-companies">
+                Спікеры і эксперты з: <span>AWS</span> · <span>JetBrains</span> ·
+                <span>App&nbsp;in&nbsp;the&nbsp;Air</span> · <span>Gonka&nbsp;Protocol</span> · <span>CodeAlive</span> ·
+                <span>inite.ai</span> · <span>evy.so</span>
+            </p>
+        </div>
+    </section>
+
+    <section class="mission fade-in">
+        <div class="container">
+            <h2>[&nbsp;У&nbsp;ШТО&nbsp;МЫ&nbsp;ВЕРЫМ&nbsp;]</h2>
+            <p class="mission-text">Распрацоўшчыкі і&nbsp;інжынеры, якія сур’ёзна выкарыстоўваюць ШІ,&nbsp;— будучыня індустрыі. Клуб дапамагае трапіць у&nbsp;гэтую будучыню раней за іншых.</p>
+
+            <div class="theses">
+                <div class="thesis fade-in">
+                    <div class="mono">1</div>
+                    <div>ШІ павялічвае прадуктыўнасць</div>
+                </div>
+                <div class="thesis fade-in">
+                    <div class="mono">2</div>
+                    <div>ШІ не замяняе распрацоўшчыкаў&nbsp;— узмацняе</div>
+                </div>
+                <div class="thesis fade-in">
+                    <div class="mono">3</div>
+                    <div>Распрацоўшчыкі, якія выкарыстоўваюць ШІ,&nbsp;— будучыня індустрыі</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="benefits" id="benefits">
+        <div class="container">
+            <h2 class="fade-in">[&nbsp;ШТО&nbsp;ДАЕ&nbsp;КЛУБ?&nbsp;]</h2>
+            <div class="pillars-grid">
+                <div class="pillar-card fade-in">
+                    <div class="pillar-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <h3 class="pillar-title">ВУЧЫМ</h3>
+                    <ul class="pillar-list">
+                        <li><strong>3&nbsp;курсы:</strong> базавая тэорыя, праграмаванне з&nbsp;ШІ, мадэлі для распрацоўкі</li>
+                        <li><strong>200+&nbsp;гадзін</strong> воркшопаў, інтэрв’ю, аглядаў і&nbsp;сазвонаў</li>
+                        <li><strong>3&nbsp;гады</strong> архіва кантэнту&nbsp;— усё даступна ў&nbsp;запісе</li>
+                        <li>Новы матэрыял <strong>кожны тыдзень</strong></li>
+                    </ul>
+                    <div class="pillar-links">
+                        <button type="button" id="courses-card" class="pillar-link">
+                            <i class="fas fa-images"></i> Здымкі экрана курсаў
+                        </button>
+                        <button type="button" id="content-card" class="pillar-link">
+                            <i class="fas fa-images"></i> Прыклады кантэнту
+                        </button>
+                    </div>
+                </div>
+
+                <div class="pillar-card fade-in">
+                    <div class="pillar-icon"><i class="fas fa-users"></i></div>
+                    <h3 class="pillar-title">ЗВОДЗІМ</h3>
+                    <ul class="pillar-list">
+                        <li><strong>700+&nbsp;інжынераў</strong> з&nbsp;досведам распрацоўкі</li>
+                        <li>Тэматычныя чаты ў&nbsp;Telegram&nbsp;— спытаеш і&nbsp;атрымаеш адказ</li>
+                        <li>Сляпыя сазвоны з&nbsp;іншымі ўдзельнікамі праз клубнага бота</li>
+                        <li>Карпаратыўныя падпіскі для каманд</li>
+                    </ul>
+                    <div class="pillar-links">
+                        <a href="#reviews" class="pillar-link">
+                            <i class="fas fa-quote-right"></i> Водгукі ўдзельнікаў
+                        </a>
+                    </div>
+                </div>
+
+                <div class="pillar-card fade-in">
+                    <div class="pillar-icon"><i class="fas fa-screwdriver-wrench"></i></div>
+                    <h3 class="pillar-title">УЗБРОЙВАЕМ</h3>
+                    <ul class="pillar-list">
+                        <li><strong>450+</strong> AI-інструментаў у&nbsp;каталогу</li>
+                        <li><strong>70+</strong> адфільтраваных крыніц навін</li>
+                        <li>Дайджэсты <strong>2&nbsp;разы на месяц</strong>&nbsp;— тэкст + аўдыя</li>
+                        <li>Уласныя клубныя ШІ-боты: пошук, зводкі, пары для сазвонаў</li>
+                    </ul>
+                    <div class="pillar-links">
+                        <button type="button" id="digests-card" class="pillar-link">
+                            <i class="fas fa-images"></i> Прыклады дайджэстаў
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="rhythm">
+        <div class="container">
+            <h2 class="fade-in">[&nbsp;ТВОЙ&nbsp;МЕСЯЦ&nbsp;У&nbsp;КЛУБЕ&nbsp;]</h2>
+            <div class="rhythm-grid">
+                <div class="rhythm-item fade-in">
+                    <span class="rhythm-num">2</span>
+                    <span class="rhythm-lbl">клубныя сазвоны: навіны, разборы, адказы на твае пытанні</span>
+                </div>
+                <div class="rhythm-item fade-in">
+                    <span class="rhythm-num">1–2</span>
+                    <span class="rhythm-lbl">воркшопы ці інтэрв’ю з&nbsp;практыкамі</span>
+                </div>
+                <div class="rhythm-item fade-in">
+                    <span class="rhythm-num">2</span>
+                    <span class="rhythm-lbl">навінавыя дайджэсты&nbsp;— тэкст і&nbsp;аўдыя</span>
+                </div>
+                <div class="rhythm-item fade-in">
+                    <span class="rhythm-num">24/7</span>
+                    <span class="rhythm-lbl">чаты, ШІ-боты і&nbsp;база ведаў з&nbsp;курсамі</span>
+                </div>
+            </div>
+            <p class="rhythm-new fade-in"><span class="rhythm-new-badge">NEW</span> <strong>Late Coffee</strong>&nbsp;— паўгадзінныя сазвоны з&nbsp;<a href="https://www.linkedin.com/in/yauhen-haliuzhin/" target="_blank" rel="noopener noreferrer">Жэнем Галюжыным</a> пра самыя свежыя і&nbsp;рэзанансныя навіны свету ШІ. Запусцілі ў&nbsp;верасні 2026-га.</p>
+            <p class="rhythm-foot fade-in">Такі тэмп&nbsp;— з&nbsp;2024&nbsp;года. Правер па <a href="#archive">архіве кантэнту ↓</a></p>
+        </div>
+    </section>
+
+    <section class="speakers" id="speakers">
+        <div class="container">
+            <h2 class="fade-in">[&nbsp;СПІКЕРЫ&nbsp;І&nbsp;ЭКСПЕРТЫ&nbsp;]</h2>
+            <p class="speakers-intro fade-in">На воркшопах, інтэрв’ю і&nbsp;сазвонах клуба выступаюць практыкі з&nbsp;вядучых кампаній і&nbsp;яркія ШІ-інжынеры. Некалькі імёнаў:</p>
+            <div class="speakers-grid">
+                <div class="speaker-card fade-in">
+                    <div class="speaker-avatar"><img src="../images/speakers/bakunov.jpg" alt="Рыгор Бакуноў" loading="lazy"></div>
+                    <h3 class="speaker-name">Грыша Бакуноў</h3>
+                    <div class="speaker-affiliation">IT Rock-star · незалежны эксперт</div>
+                    <p class="speaker-topic">«Будучыня ШІ і інструментарый распрацоўшчыка»</p>
+                </div>
+
+                <div class="speaker-card fade-in">
+                    <div class="speaker-avatar"><img src="../images/speakers/annakov.jpg" alt="Байрам Аннакаў" loading="lazy"></div>
+                    <h3 class="speaker-name">Байрам Аннакаў</h3>
+                    <div class="speaker-affiliation">App in the Air · AI Product Engineer</div>
+                    <p class="speaker-topic">«AI Product Engineer і будучыня распрацоўкі»</p>
+                </div>
+
+                <div class="speaker-card fade-in">
+                    <div class="speaker-avatar"><img src="../images/speakers/vedmich.jpg" alt="Віктар Ведміч" loading="lazy"></div>
+                    <h3 class="speaker-name">Віктар Ведміч</h3>
+                    <div class="speaker-affiliation">AWS · Developer Advocate</div>
+                    <p class="speaker-topic">Воркшоп па Kiro CLI · «ШІ для распрацоўшчыкаў у&nbsp;AWS»</p>
+                </div>
+
+                <div class="speaker-card fade-in">
+                    <div class="speaker-avatar"><img src="../images/speakers/arkhipov.jpg" alt="Антон Архіпаў" loading="lazy"></div>
+                    <h3 class="speaker-name">Антон Архіпаў</h3>
+                    <div class="speaker-affiliation">JetBrains</div>
+                    <p class="speaker-topic">Воркшоп па JetBrains AI Assistant</p>
+                </div>
+
+                <div class="speaker-card fade-in">
+                    <div class="speaker-avatar"><img src="../images/speakers/morgachev.jpg" alt="Глеб Маргачоў" loading="lazy"></div>
+                    <h3 class="speaker-name">Глеб Маргачоў</h3>
+                    <div class="speaker-affiliation">Gonka Protocol · co-creator</div>
+                    <p class="speaker-topic">«Дэцэнтралізаваны інферэнс адкрытых мадэляў»</p>
+                </div>
+
+                <div class="speaker-card fade-in">
+                    <div class="speaker-avatar"><img src="../images/speakers/mostovoi.jpg" alt="Радзівон Маставой" loading="lazy"></div>
+                    <h3 class="speaker-name">Радзівон Маставой</h3>
+                    <div class="speaker-affiliation">CodeAlive</div>
+                    <p class="speaker-topic">RAG над кодавай базай · воркшоп па aider</p>
+                </div>
+
+                <div class="speaker-card fade-in">
+                    <div class="speaker-avatar"><img src="../images/speakers/savchenko.jpg" alt="Міхаіл Саўчэнка" loading="lazy"></div>
+                    <h3 class="speaker-name">Міхаіл Саўчэнка</h3>
+                    <div class="speaker-affiliation"><a href="https://inite.ai/" target="_blank" rel="noopener noreferrer">inite.ai</a> · AI&nbsp;Engineer</div>
+                    <p class="speaker-topic">Агенты, RAG, MCP, CrewAI, LiveKit, Dify</p>
+                </div>
+
+                <div class="speaker-card fade-in">
+                    <div class="speaker-avatar"><img src="../images/speakers/zavadsky.jpg" alt="Валянцін Завадскі" loading="lazy"></div>
+                    <h3 class="speaker-name">Валянцін Завадскі</h3>
+                    <div class="speaker-affiliation"><a href="https://evy.so/" target="_blank" rel="noopener noreferrer">evy.so</a></div>
+                    <p class="speaker-topic">Галасавыя агенты &amp; LiveKit, CrewAI, Bolt.new &amp; Supabase</p>
+                </div>
+            </div>
+            <p class="speakers-foot fade-in">...і дзясяткі іншых экспертаў. Поўны спіс&nbsp;— у&nbsp;<a href="#archive">архіве кантэнту ↓</a></p>
+        </div>
+    </section>
+
+    <section class="archive" id="archive">
+        <div class="container">
+            <h2 class="fade-in">[&nbsp;АРХІЎ&nbsp;КАНТЭНТУ&nbsp;]</h2>
+            <p class="archive-intro fade-in">Кожнае мерапрыемства запісваецца і застаецца даступным удзельнікам клуба. Ніжэй — спіс таго, што мы ўжо зрабілі. Абяры тып кантэнту і пагартай проста тут.</p>
+            <!-- Статичная сводка архива: дублирует данные из js/archive.js, чтобы цифры были видны
+                 поисковым и ИИ-краулерам без JS; при загрузке скрипт пересчитывает её из данных. -->
+            <p class="archive-summary fade-in" id="archive-summary">З 2024 года ў архіве: <strong>41 воркшоп</strong>, <strong>41 клубны сазвон</strong>, <strong>5 выпускаў Late Coffee</strong>, <strong>9 інтэрв’ю</strong>, <strong>26 аглядаў</strong>, <strong>16 сустрэч кніжнага клуба</strong>, <strong>8 навучалак</strong> і <strong>3 даклады</strong> — усяго <strong>149 запісаў</strong>.</p>
+            <div class="archive-shell fade-in">
+                <div class="archive-tabs" id="archive-tabs" role="tablist"></div>
+                <!-- lang="ru": названия записей не переводим — это заголовки русскоязычных событий -->
+                <div class="archive-list" id="archive-list" role="tabpanel" lang="ru"></div>
+            </div>
+            <p class="archive-foot fade-in">
+                <i class="fas fa-lock"></i>
+                Поўныя запісы і матэрыялы — толькі для ўдзельнікаў клуба
+            </p>
+        </div>
+    </section>
+
+    <section class="reviews" id="reviews">
+        <div class="container">
+            <h2 class="fade-in">[&nbsp;ШТО&nbsp;КАЖУЦЬ&nbsp;УДЗЕЛЬНІКІ&nbsp;]</h2>
+            <p class="reviews-intro fade-in">Сапраўдныя водгукі ўдзельнікаў са штогадовага апытання. Націсні на нік — адкрыецца профіль аўтара.</p>
+            <div class="reviews-grid">
+                <article class="review-card fade-in">
+                    <p class="review-text">Калі ты сядзіш на працы, чытаеш навіны пра чарговую вар’яцкую штуку пра ШІ, а&nbsp;потым прыходзіш дадому і&nbsp;перажываеш, што прагрэс праходзіць міма,&nbsp;— гэты клуб для цябе. Тут можна расслабіцца і&nbsp;не чытаць увесь час навіны ў&nbsp;спробах угнацца за ўсімі магчымымі навінкамі. Для навічкоў ёсць усё, каб хутка зарыентавацца, а&nbsp;далей&nbsp;— шмат прыемных і&nbsp;прыязных хлопцаў, заўсёды гатовых падзяліцца досведам.</p>
+                    <a class="review-author" href="https://www.linkedin.com/in/valentinzavadsky/" target="_blank" rel="noopener noreferrer">
+                        <span class="review-handle"><i class="fab fa-linkedin"></i> Valiantsin Zavadski</span>
+                        <span class="review-role">CEO, CTO · 15+&nbsp;гадоў у&nbsp;распрацоўцы</span>
+                    </a>
+                </article>
+
+                <article class="review-card fade-in">
+                    <p class="review-text">Мне вельмі падабаецца, як Аляксей сапраўды ўкладвае ў&nbsp;клуб душу, стараецца рабіць яго лепшым кожны дзень&nbsp;— гэта прыкметна і&nbsp;вельмі каштоўна. Рэспект і&nbsp;дзякуй, што за цану пары кубкаў кавы на месяц я&nbsp;сапраўды магу «трымаць руку на пульсе» таго, што адбываецца ў&nbsp;ШІ-сферы.</p>
+                    <a class="review-author" href="https://www.linkedin.com/in/aleksandr-kovalchuk/" target="_blank" rel="noopener noreferrer">
+                        <span class="review-handle"><i class="fab fa-linkedin"></i> Aleksandr Kovalchuk</span>
+                        <span class="review-role">Mobile-распрацоўка · 7&nbsp;гадоў у&nbsp;распрацоўцы</span>
+                    </a>
+                </article>
+
+                <article class="review-card fade-in">
+                    <p class="review-text">Топавы клуб. Хоць я&nbsp;і&nbsp;трапіў сюды бясплатна з&nbsp;дыскордзіка&nbsp;— я&nbsp;цягну сюды ўсіх, каго толькі магу, у&nbsp;тым ліку сваю кампанію. Гэта мая адзіная крыніца інфармацыі пра свет ШІ. Ледзь паспяваю спажываць кантэнт з&nbsp;дайджэстаў і&nbsp;інструментаў, часам заляцаю ў&nbsp;відэа&nbsp;— але нават гэтага дастаткова, каб трымаць руку на пульсе.</p>
+                    <a class="review-author" href="https://www.linkedin.com/in/serdnaley/" target="_blank" rel="noopener noreferrer">
+                        <span class="review-handle"><i class="fab fa-linkedin"></i> Andres Pavliuk</span>
+                        <span class="review-role">Full-stack · 8&nbsp;гадоў у&nbsp;распрацоўцы</span>
+                    </a>
+                </article>
+
+                <article class="review-card fade-in">
+                    <p class="review-text">Падабаецца прыязная атмасфера&nbsp;— без залішняй пыхлівасці і&nbsp;таксічнасці, часта ўласцівай вузкаспецыялізаваным ML/AI-супольнасцям. Абмеркаванні і&nbsp;клубныя сазвоны часта глыбокія і&nbsp;пазнавальныя.</p>
+                    <a class="review-author" href="https://www.linkedin.com/in/wavecut" target="_blank" rel="noopener noreferrer">
+                        <span class="review-handle"><i class="fab fa-linkedin"></i> Valeriy Selitskiy</span>
+                        <span class="review-role">Backend · 15+&nbsp;гадоў у&nbsp;распрацоўцы</span>
+                    </a>
+                </article>
+
+                <article class="review-card review-extra fade-in">
+                    <p class="review-text">Адзіная актыўная супольнасць, у&nbsp;якой мне цяпер цікава ўдзельнічаць. Тут на роўных можна абмяркоўваць пытанні пра распрацоўку і&nbsp;не толькі. Не трэба быць ML-інжынерам, каб укаціцца ў&nbsp;тусоўку і&nbsp;быць у&nbsp;трэндзе апошніх падзей.</p>
+                    <a class="review-author" href="https://telegram.me/sparfenyuk" target="_blank" rel="noopener noreferrer">
+                        <span class="review-handle"><i class="fab fa-telegram"></i> @sparfenyuk</span>
+                        <span class="review-role">Full-stack · 10+&nbsp;гадоў у&nbsp;распрацоўцы</span>
+                    </a>
+                </article>
+
+                <article class="review-card review-extra fade-in">
+                    <p class="review-text">Клуб&nbsp;— цудоўнае месца, крутая супольнасць. Часта кажуць: «асяроддзе не надта вырашае, важны сам чалавек». Але гэта не той выпадак. Для мяне клуб&nbsp;— не дадатак, а&nbsp;важны складнік у&nbsp;вывучэнні ШІ. Тут сабраліся сапраўды крутыя людзі&nbsp;— дзякуй за гэтае месца і&nbsp;за ўклад у&nbsp;супольнасць (агляды, воркшопы, юзкейсы, кууууча кантэнту).</p>
+                    <a class="review-author" href="https://telegram.me/gamezovladislav" target="_blank" rel="noopener noreferrer">
+                        <span class="review-handle"><i class="fab fa-telegram"></i> @gamezovladislav</span>
+                        <span class="review-role">Full-stack · 10+&nbsp;гадоў у&nbsp;распрацоўцы</span>
+                    </a>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="resources">
+        <div class="container">
+            <h2 class="fade-in">[&nbsp;АДКРЫТЫЯ&nbsp;РЭСУРСЫ&nbsp;]</h2>
+            <div class="resources-grid">
+                <a href="https://youtube.com/@evocoders" class="resource-card fade-in" target="_blank">
+                    <h3><i class="fab fa-youtube"></i>YouTube</h3>
+                    <p>YouTube-канал з агульнадаступным кантэнтам клуба: воркшопы, інтэрв’ю, даклады, агляды</p>
+                </a>
+                <a href="https://telegram.me/evocoders" class="resource-card fade-in" target="_blank">
+                    <h3><i class="fab fa-telegram"></i>Тэлеграм</h3>
+                    <p>Тэлеграм-канал з навінамі ШІ і клуба, апавяшчэннямі пра выхад новага клубнага кантэнту</p>
+                </a>
+                <a href="https://calendar.google.com/calendar/u/0/embed?src=144869480c3c1c44b3063bfe8f4a20168383e25a13c351c0b2d35ef2b4eee971@group.calendar.google.com" class="resource-card fade-in" target="_blank">
+                    <h3><i class="fas fa-calendar"></i>Каляндар</h3>
+                    <p>Google-каляндар з раскладам усіх мінулых і будучых клубных мерапрыемстваў і падзей</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="founder">
+        <div class="container">
+            <h2 class="fade-in">[&nbsp;ХТО&nbsp;ЗА&nbsp;ГЭТЫМ&nbsp;СТАІЦЬ&nbsp;]</h2>
+            <div class="founder-card fade-in">
+                <div class="founder-avatar"><img src="../images/speakers/lex.jpg" alt="Лекс Картыннік" loading="lazy">
+                </div>
+                <div class="founder-body">
+                    <h3 class="founder-name">Лекс Картыннік <span class="founder-handle">/ АйТиБорода</span></h3>
+                    <div class="founder-role">Заснавальнік і&nbsp;куратар клуба</div>
+                    <p class="founder-bio">Клуб запусціў у&nbsp;2024&nbsp;годзе&nbsp;— з&nbsp;жадання сабраць вакол сябе інжынераў, якія сур’ёзна ставяцца да ШІ ў&nbsp;распрацоўцы і&nbsp;гатовыя дзяліцца досведам. Сам вядзе воркшопы (Cursor, Claude Code, праца з&nbsp;данымі праз ШІ), бярэ інтэрв’ю ў&nbsp;топавых інжынераў, робіць агляды новых інструментаў і&nbsp;мадэруе сазвоны.</p>
+                    <p class="founder-bio">Паралельна вядзе публічны канал «АйТиБорода» пра жыццё і&nbsp;працу ў&nbsp;IT. У&nbsp;клуб укладваецца асабіста&nbsp;— гэта відаць па <a href="#reviews">водгуках удзельнікаў</a>.</p>
+                    <div class="founder-links">
+                        <a href="https://telegram.me/iamitbeard" target="_blank" rel="noopener noreferrer" class="founder-link">
+                            <i class="fab fa-telegram"></i> @iamitbeard
+                        </a>
+                        <a href="https://itbeard.com" target="_blank" rel="noopener noreferrer" class="founder-link">
+                            <i class="fas fa-globe"></i> itbeard.com
+                        </a>
+                        <a href="https://youtube.com/@evocoders" target="_blank" rel="noopener noreferrer" class="founder-link">
+                            <i class="fab fa-youtube"></i> YouTube клуба
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta fade-in" id="cta">
+        <div class="container">
+            <h2>&gt;&gt; ЯК ДАЛУЧЫЦЦА?</h2>
+            <p>Падпіска праз Tribute. Картка, Apple Pay, Google Pay ці крыпта. Доступ адкрываецца адразу пасля аплаты.</p>
+            <div class="pricing-grid">
+                <div class="price-card">
+                    <div class="price-plan">Месяц</div>
+                    <div class="price-num">€14</div>
+                    <div class="price-sub">падаўжаецца кожны месяц</div>
+                    <a href="https://web.tribute.tg/l/ge?utm_source=evocoders_landing&amp;utm_medium=web&amp;utm_content=cta_month" class="btn">Далучыцца</a>
+                </div>
+                <div class="price-card featured">
+                    <div class="price-badge">2&nbsp;месяцы ў&nbsp;падарунак</div>
+                    <div class="price-plan">Год</div>
+                    <div class="price-num">€140</div>
+                    <div class="price-sub">≈ €11.7&nbsp;на месяц · выгада 17%</div>
+                    <a href="https://web.tribute.tg/l/ge?utm_source=evocoders_landing&amp;utm_medium=web&amp;utm_content=cta_year" class="btn">Далучыцца на год</a>
+                </div>
+            </div>
+            <p class="cta-cancel">Скасаванне падпіскі&nbsp;— адным клікам у&nbsp;любы момант, без схаваных спісанняў.</p>
+            <p class="cta-foot">Падпіску можна падарыць сябру ці калегу. Набываючы яе, ты згаджаешся з <a href="rules.html">правіламі клуба</a>.</p>
+        </div>
+    </section>
+
+    <section class="notready">
+        <div class="container">
+            <p class="notready-text fade-in">Яшчэ прыглядаешся? Падпішыся на адкрыты Telegram-канал клуба&nbsp;— навіны ШІ, анонсы і&nbsp;частка кантэнту там бясплатна. Вернешся, калі даспееш.</p>
+            <a href="https://telegram.me/evocoders" class="btn secondary fade-in" target="_blank" rel="noopener noreferrer">Адкрыты канал клуба</a>
+        </div>
+    </section>
+
+    <section class="companies">
+        <div class="container">
+            <h2 class="fade-in">[&nbsp;ДЛЯ&nbsp;КАМПАНІЙ&nbsp;]</h2>
+            <div class="companies-content fade-in">
+                <p>Падключаем каманды распрацоўкі да клуба: адзіны канал актуальных ведаў пра ШІ, агульная база інструментаў і&nbsp;нетворк з&nbsp;інжынерамі, якія ўжо ўкараняюць ШІ ў&nbsp;прадакшн.</p>
+                <p>Умовы для каманд абмяркоўваюцца індывідуальна&nbsp;— напішы, раскажам падрабязней.</p>
+
+                <a href="https://telegram.me/iamitbeard" class="btn" target="_blank">Абмеркаваць карпаратыўны доступ</a>
+            </div>
+            <div class="contact fade-in">
+                <h3>&gt; ЗВЯЗАЦЦА З&nbsp;НАМІ</h3>
+                <div class="contact-info">
+                    <p>Telegram: <a href="https://telegram.me/iamitbeard" target="_blank">@iamitbeard</a></p>
+                    <p>Email: <a href="mailto:iamitbeard@gmail.com">iamitbeard@gmail.com</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq" id="faq">
+        <div class="container">
+            <h2 class="fade-in">[&nbsp;ЧАСТЫЯ&nbsp;ПЫТАННІ&nbsp;]</h2>
+            <div class="faq-list">
+                <details class="faq-item fade-in">
+                    <summary>Я&nbsp;толькі пачаў працаваць з&nbsp;ШІ&nbsp;— ці не рана далучацца?</summary>
+                    <div class="faq-answer">Не рана, наадварот. У&nbsp;клубе тры структураваныя курсы: «Базавая тэорыя» (5&nbsp;узроўняў&nbsp;— ад пачаткоўца да Horizons), «Асновы праграмавання з&nbsp;ШІ» і&nbsp;«Мадэлі для распрацоўкі». Ты хутка зразумееш, што да чаго, а&nbsp;чат і&nbsp;сазвоны дапамогуць не адстаць ад практыкаў.</div>
+                </details>
+
+                <details class="faq-item fade-in">
+                    <summary>Дзе знаходзіцца клуб? На якой платформе?</summary>
+                    <div class="faq-answer">Аснова&nbsp;— закрытая Telegram-група з&nbsp;тэматычнымі чатамі (зносіны, навіны, інструменты, пытанні па задачах). Воркшопы і&nbsp;сазвоны праходзяць анлайн з&nbsp;запісам у&nbsp;архіў. Курсы і&nbsp;пошук па базе ведаў&nbsp;— на ўласнай платформе. Клубныя ШІ-боты жывуць проста ў&nbsp;Telegram. Адзін уліковы запіс, адна падпіска&nbsp;— доступ да ўсяго.</div>
+                </details>
+
+                <details class="faq-item fade-in">
+                    <summary>Чым клуб адрозніваецца ад бясплатных каналаў і&nbsp;чатаў пра ШІ?</summary>
+                    <div class="faq-answer">Бясплатныя каналы&nbsp;— гэта плынь навін. У&nbsp;нас&nbsp;— структураваны кантэнт (курсы, дайджэсты, агляды), рэгулярныя воркшопы ад практыкаў з&nbsp;запісамі, тэматычныя чаты, пошук па базе ведаў і&nbsp;ўласныя ШІ-боты. І&nbsp;галоўнае&nbsp;— 700+&nbsp;інжынераў, у&nbsp;якіх можна спытаць парады па сваёй задачы.</div>
+                </details>
+
+                <details class="faq-item fade-in">
+                    <summary>Што, калі я прапушчу воркшоп ці сазвон?</summary>
+                    <div class="faq-answer">Усе воркшопы, інтэрв’ю і&nbsp;сазвоны запісваюцца і&nbsp;застаюцца даступнымі ўдзельнікам у&nbsp;любы час. Плюс да іх выходзяць допісы з&nbsp;кароткім зместам і&nbsp;ключавымі спасылкамі.</div>
+                </details>
+
+                <details class="faq-item fade-in">
+                    <summary>Гэта не «вайбкодынг» для прыгожых дэмак?</summary>
+                    <div class="faq-answer">Не. У&nbsp;клубе&nbsp;— практыкі з&nbsp;production-досведам: інжынеры з&nbsp;AWS, JetBrains, App in the Air, заснавальнікі стартапаў. Тэмы&nbsp;— ад RAG над кодавай базай і&nbsp;spec-driven development да enterprise-укаранення ШІ-пайплайнаў і&nbsp;архітэктуры агентаў. Хайп без падмацавання ў&nbsp;нас не прыжываецца.</div>
+                </details>
+
+                <details class="faq-item fade-in">
+                    <summary>Ці можна памацаць клуб перад купляй?</summary>
+                    <div class="faq-answer">Так. Частка кантэнту публікуецца адкрыта: <a href="https://youtube.com/@evocoders" target="_blank">YouTube-канал</a> з&nbsp;воркшопамі і&nbsp;інтэрв’ю, <a href="https://telegram.me/evocoders" target="_blank">Telegram-канал</a> з&nbsp;анонсамі і&nbsp;навінамі. У&nbsp;<a href="#archive">архіве кантэнту</a> вышэй можна пагартаць, якія тэмы мы разбіралі за 3&nbsp;гады.</div>
+                </details>
+
+                <details class="faq-item fade-in">
+                    <summary>Я не распрацоўшчык — я тэсціроўшчык / дызайнер / PM. Ці падыдзе?</summary>
+                    <div class="faq-answer">Так, калі ты пішаш ці хочаш пісаць код у&nbsp;пары з&nbsp;ШІ. У&nbsp;нас ужо ёсць удзельнікі з&nbsp;тэсціравання, дызайну, прадактаў і&nbsp;аналітыкі. Галоўнае&nbsp;— інжынерны склад розуму і&nbsp;цікавасць да таго, як ШІ мяняе працу з&nbsp;кодам.</div>
+                </details>
+
+                <details class="faq-item fade-in">
+                    <summary>Што ўваходзіць у&nbsp;падпіску?</summary>
+                    <div class="faq-answer">Доступ да ўсіх тэматычных чатаў у&nbsp;закрытай Telegram-групе, да 3&nbsp;курсаў і&nbsp;запісаў усіх воркшопаў/інтэрв’ю/сазвонаў, да навінавых дайджэстаў 2&nbsp;разы на месяц, да базы ведаў з&nbsp;пошукам, да каталога 450+&nbsp;інструментаў і&nbsp;да клубных ШІ-ботаў.</div>
+                </details>
+
+                <details class="faq-item fade-in">
+                    <summary>Як аплаціць падпіску?</summary>
+                    <div class="faq-answer">Аплата праз сэрвіс Tribute і&nbsp;яго афіцыйнага Telegram-бота. Прымаюцца банкаўскія карткі, Apple Pay, Google Pay і&nbsp;крыпта. Клуб даступны з&nbsp;любой краіны свету&nbsp;— удзельнікі з&nbsp;дзясяткаў краін. Падпіску можна скасаваць адным клікам у&nbsp;любы момант&nbsp;— доступ захаваецца да канца аплачанага перыяду.</div>
+                </details>
+
+            </div>
+
+            <p class="faq-foot fade-in">Засталося пытанне? Напішы <a href="https://telegram.me/iamitbeard" target="_blank">@iamitbeard</a> у&nbsp;Telegram&nbsp;— Лекс адкажа асабіста.</p>
+        </div>
+    </section>
+
+    <div id="courses-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-graduation-cap"></i> Навучальныя курсы</h2>
+                <span class="modal-close" id="modal-close">×</span>
+            </div>
+            <div class="modal-body">
+                <div class="carousel-container">
+                    <div class="carousel">
+                        <div class="carousel-track" id="carousel-track">
+                            <div class="carousel-slide active">
+                                <a href="../images/course-2.jpg" target="_blank" rel="noopener noreferrer" class="carousel-image-link">
+                                    <img src="../images/course-2.jpg" alt="Навучальны курс па ШІ">
+                                </a>
+                                <p class="gallery-caption">Галоўная старонка клубнага адукацыйнага партала — Базы ведаў Эвалюцыі Кода</p>
+                            </div>
+                            <div class="carousel-slide">
+                                <a href="../images/course-1.jpg" target="_blank" rel="noopener noreferrer" class="carousel-image-link">
+                                    <img src="../images/course-1.jpg" alt="Базавая тэорыя">
+                                </a>
+                                <p class="gallery-caption">Уводная лекцыя курса «Базавая тэорыя»</p>
+                            </div>
+                            <div class="carousel-slide">
+                                <a href="../images/course-3.jpg" target="_blank" rel="noopener noreferrer" class="carousel-image-link">
+                                    <img src="../images/course-3.jpg" alt="Мадэлі для распрацоўкі">
+                                </a>
+                                <p class="gallery-caption">Першы раздзел курса «Мадэлі для распрацоўкі»</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="carousel-btn carousel-btn-prev" id="carousel-prev">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="carousel-btn carousel-btn-next" id="carousel-next">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+
+                <div class="carousel-indicators" id="carousel-indicators">
+                    <span class="indicator active" data-slide="0"></span>
+                    <span class="indicator" data-slide="1"></span>
+                    <span class="indicator" data-slide="2"></span>
+                </div>
+
+                <div class="carousel-counter" id="carousel-counter">
+                    <span class="current-slide">1</span> / <span class="total-slides">3</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="content-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-video"></i> Эксклюзіўны кантэнт</h2>
+                <span class="modal-close" id="content-modal-close">×</span>
+            </div>
+            <div class="modal-body">
+                <div class="carousel-container">
+                    <div class="carousel">
+                        <div class="carousel-track" id="content-carousel-track">
+                            <div class="carousel-slide active">
+                                <a href="../images/content/1.jpg" target="_blank" rel="noopener noreferrer" class="carousel-image-link">
+                                    <img src="../images/content/1.jpg" alt="Прыклад эксклюзіўнага кантэнту клуба: Воркшопы 2025">
+                                </a>
+                                <p class="gallery-caption">Прыклад эксклюзіўнага кантэнту клуба: Воркшопы 2025</p>
+                            </div>
+                            <div class="carousel-slide">
+                                <a href="../images/content/2.jpg" target="_blank" rel="noopener noreferrer" class="carousel-image-link">
+                                    <img src="../images/content/2.jpg" alt="Прыклад эксклюзіўнага кантэнту клуба: клубныя сазвоны 2025">
+                                </a>
+                                <p class="gallery-caption">Прыклад эксклюзіўнага кантэнту клуба: клубныя сазвоны 2025</p>
+                            </div>
+                            <div class="carousel-slide">
+                                <iframe width="560" height="315" src="https://www.youtube.com/embed/35UoBDSZF3s?si=eXYgXp7lgsPO_lza" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen=""></iframe>
+                                <p class="gallery-caption">Інтэрв’ю з Грышам Бакуновым</p>
+                            </div>
+
+                            <div class="carousel-slide">
+                                <iframe width="560" height="315" src="https://www.youtube.com/embed/PqXE6hpY7zE?si=H5Zo_hj53h7UIp-R" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen=""></iframe>
+                                <p class="gallery-caption">Воркшоп «Cursor vs Claude Code»</p>
+                            </div>
+                            <div class="carousel-slide">
+                                <iframe width="560" height="315" src="https://www.youtube.com/embed/WprKkiGlx1Q?si=E_KPAAE4iZlJXBxD" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen=""></iframe>
+                                <p class="gallery-caption">Інтэрв’ю з Байрамам Аннакавым</p>
+                            </div>
+                            <div class="carousel-slide">
+                                <iframe width="560" height="315" src="https://www.youtube.com/embed/Q3TRQM_jo8w?si=D64oSJ1Jy_9WFeIC" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen=""></iframe>
+                                <p class="gallery-caption">Частка клубнага сазвону пра Cursor Background Agents</p>
+                            </div>
+                            <div class="carousel-slide">
+                                <a href="../images/content/3.jpg" target="_blank" rel="noopener noreferrer" class="carousel-image-link">
+                                    <img src="../images/content/3.jpg" alt="Прыклад допісу з кантэнтам: Клубны сазвон №19">
+                                </a>
+                                <p class="gallery-caption">Прыклад допісу з кантэнтам: Клубны сазвон №19</p>
+                            </div>
+                            <div class="carousel-slide">
+                                <a href="../images/content/4.jpg" target="_blank" rel="noopener noreferrer" class="carousel-image-link">
+                                    <img src="../images/content/4.jpg" alt="Прыклад допісу з кантэнтам: воркшоп па Context Engineering">
+                                </a>
+                                <p class="gallery-caption">Прыклад допісу з кантэнтам: воркшоп па Context Engineering</p>
+                            </div>
+                            <div class="carousel-slide">
+                                <a href="../images/content/5.jpg" target="_blank" rel="noopener noreferrer" class="carousel-image-link">
+                                    <img src="../images/content/5.jpg" alt="Прыклад допісу з кантэнтам: агляд Qoder IDE">
+                                </a>
+                                <p class="gallery-caption">Прыклад допісу з кантэнтам: агляд Qoder IDE</p>
+                            </div>
+                            <div class="carousel-slide">
+                                <a href="../images/content/6.jpg" target="_blank" rel="noopener noreferrer" class="carousel-image-link">
+                                    <img src="../images/content/6.jpg" alt="Прыклад допісу з кантэнтам: воркшоп па Kiro IDE">
+                                </a>
+                                <p class="gallery-caption">Прыклад допісу з кантэнтам: воркшоп па Kiro IDE</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="carousel-btn carousel-btn-prev" id="content-carousel-prev">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="carousel-btn carousel-btn-next" id="content-carousel-next">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+
+                <div class="carousel-indicators" id="content-carousel-indicators">
+                    <span class="indicator active" data-slide="0"></span>
+                    <span class="indicator" data-slide="1"></span>
+                    <span class="indicator" data-slide="2"></span>
+                    <span class="indicator" data-slide="3"></span>
+                    <span class="indicator" data-slide="4"></span>
+                    <span class="indicator" data-slide="5"></span>
+                    <span class="indicator" data-slide="6"></span>
+                    <span class="indicator" data-slide="7"></span>
+                    <span class="indicator" data-slide="8"></span>
+                    <span class="indicator" data-slide="9"></span>
+                </div>
+
+                <div class="carousel-counter" id="content-carousel-counter">
+                    <span class="current-slide">1</span> / <span class="total-slides">10</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="digests-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-newspaper"></i> Навінавыя дайджэсты</h2>
+                <span class="modal-close" id="digests-modal-close">×</span>
+            </div>
+            <div class="modal-body">
+                <div class="carousel-container">
+                    <div class="carousel">
+                        <div class="carousel-track" id="digests-carousel-track">
+                            <div class="carousel-slide active">
+                                <iframe width="560" height="315" src="https://www.youtube.com/embed/8f_HTzlFhDA?si=MV2uFaFq8yOEd55e" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen=""></iframe>
+                                <p class="gallery-caption">Прыклад навінавага дайджэста (аўдыя, залітае на YouTube)</p>
+                            </div>
+                            <div class="carousel-slide">
+                                <a href="../images/digests/2.jpg" target="_blank" rel="noopener noreferrer" class="carousel-image-link">
+                                    <img src="../images/digests/2.jpg" alt="Прыклад пачатку допісу з навінавым дайджэстам у тэкставым фармаце">
+                                </a>
+                                <p class="gallery-caption">Прыклад пачатку допісу з навінавым дайджэстам у тэкставым фармаце ў Тэлеграме</p>
+                            </div>
+                            <div class="carousel-slide">
+                                <a href="../images/digests/1.jpg" target="_blank" rel="noopener noreferrer" class="carousel-image-link">
+                                    <img src="../images/digests/1.jpg" alt="Допіс з аўдыяверсіяй навінавага дайджэста">
+                                </a>
+                                <p class="gallery-caption">Допіс з аўдыяверсіяй навінавага дайджэста ў Тэлеграме</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="carousel-btn carousel-btn-prev" id="digests-carousel-prev">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="carousel-btn carousel-btn-next" id="digests-carousel-next">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+
+                <div class="carousel-indicators" id="digests-carousel-indicators">
+                    <span class="indicator active" data-slide="0"></span>
+                    <span class="indicator" data-slide="1"></span>
+                    <span class="indicator" data-slide="2"></span>
+                </div>
+
+                <div class="carousel-counter" id="digests-carousel-counter">
+                    <span class="current-slide">1</span> / <span class="total-slides">3</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="battle-city-modal">
+        <div class="battle-city-container">
+            <div class="battle-city-header">
+                <h2>🎮 BATTLE CITY 🎮</h2>
+                <button class="battle-city-close" id="battle-city-close">×</button>
+            </div>
+            <div id="battle-city-game"></div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>▓▒░ U'LL. BE. BACK. ░▒▓</p>
+            <p style="margin-top: 20px; opacity: 0.7;">©2024-2026 Эвалюцыя Кода</p>
+            <p id="system-line" style="margin-top: 10px; font-size: 1rem; opacity: 0.6;">SYSTEM READY | SYSTEM UPTIME
+                00:00:00</p>
+            <p class="footer-links" style="margin-top: 10px; font-size: 1rem; opacity: 0.6;">
+                <a href="https://github.com/it-beard/evocoders-web" target="_blank" class="system-code">SYSTEM CODE</a>
+                | <i class="battle-city">BATTLE CITY</i>
+            </p>
+
+        </div>
+    </footer>
+
+    <script src="../js/i18n.js"></script>
+    <script src="../js/gameOfLife.js"></script>
+    <script src="../js/battleCitySounds.js"></script>
+    <script src="../js/battleCity.js"></script>
+    <script src="../js/battleCityLauncher.js"></script>
+    <script src="../js/archive.js"></script>
+    <script src="../js/main.js"></script>
+
+
+</body></html>

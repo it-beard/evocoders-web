@@ -50,12 +50,12 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     // Header logo typing
-    initTyping('header .terminal-title', 'Эволюция Кода');
+    initTyping('header .terminal-title', t('Эволюция Кода'));
 
     // If hero title left empty (because we moved it to header), skip. If there is another terminal-title in hero, init it as well.
     const heroTerminal = document.querySelector('.hero .terminal-title');
     if (heroTerminal) {
-        initTyping('.hero .terminal-title', 'Эволюция Кода');
+        initTyping('.hero .terminal-title', t('Эволюция Кода'));
     }
 
     const observer = new IntersectionObserver((entries) => {

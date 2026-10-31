@@ -6,7 +6,8 @@
   "description": "Лендинг закрытого клуба «Эволюция Кода». Прод — чистая статика, зависимости нужны только для тестов.",
   "scripts": {
     "test": "node --test tests/*.test.js",
-    "test:watch": "node --test --watch tests/*.test.js"
+    "test:watch": "node --test --watch tests/*.test.js",
+    "build:i18n": "node scripts/build-i18n.js"
   },
   "devDependencies": {
     "jsdom": "^25.0.1"

@@ -32,6 +32,8 @@ export function parseNavigator(learnRoot) {
         if (!fs.statSync(dir).isDirectory()) continue;
 
         for (const file of fs.readdirSync(dir).sort()) {
+            // workshops.be.md и т.п. — переводы навигатора; архив лендинга сверяем с русским оригиналом
+            if (/\.[a-z]{2}\.md$/.test(file)) continue;
             const slug = file.replace(/\.md$/, '');
             if (IGNORED_FILES.has(slug)) continue;
 
