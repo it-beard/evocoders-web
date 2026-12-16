@@ -1,0 +1,102 @@
+/**
+ * Праздничное оформление: гирлянда под шапкой, колпак на логотипе, сугробы и ёлки у футера.
+ * Снег рисует js/holiday.js.
+ *
+ * Страница подключает этот файл, только когда оформление включено:
+ * HOLIDAY=on|off npm run build (см. scripts/build-holiday.js). Весь декор висит
+ * на псевдоэлементах, поэтому без файла на странице не остаётся ничего лишнего.
+ */
+
+#snow-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 0;
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+/* ── Гирлянда: ::before — провод и погасшие лампочки, ::after — горящие.
+      Спрайт огней из двух кадров (чётные / нечётные), 1 пиксель рисунка = 3px. ── */
+header::before,
+header::after {
+    content: '';
+    position: absolute;
+    top: calc(100% + 3px);
+    left: 0;
+    right: 0;
+    height: 21px;
+    background: url('../images/holiday/garland.svg') 0 0 / 96px 21px repeat-x;
+    pointer-events: none;
+}
+
+header::after {
+    background-image: url('../images/holiday/garland-lights.svg');
+    background-size: 96px 42px;
+    filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.55));
+    animation: holiday-garland 1.8s step-end infinite;
+}
+
+@keyframes holiday-garland {
+    0% { background-position: 0 0; }
+    50% { background-position: 0 -21px; }
+}
+
+/* ── Колпак на первой букве логотипа: размеры в em, чтобы ехал за кеглем ── */
+header .terminal-title .typed {
+    position: relative;
+}
+
+header .terminal-title .typed::before {
+    content: '';
+    position: absolute;
+    left: -0.08em;
+    bottom: calc(50% + 0.36em);
+    width: 0.78em;
+    height: 0.52em;
+    background: url('../images/holiday/hat.svg') 0 0 / 100% 100% no-repeat;
+    pointer-events: none;
+}
+
+/* ── Футер: сугробы лежат на верхней границе, ёлки стоят за ними ── */
+footer {
+    position: relative;
+    margin-top: 90px;
+}
+
+footer::before,
+footer::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(100% + 4px);
+    pointer-events: none;
+}
+
+footer::before {
+    z-index: 1;
+    height: 20px;
+    background: url('../images/holiday/snowdrift.svg') 50% 0 / 240px 20px repeat-x;
+}
+
+footer::after {
+    height: 68px;
+    margin-bottom: 4px;
+    background:
+        url('../images/holiday/tree.svg') 8% 0 / 60px 136px no-repeat,
+        url('../images/holiday/tree.svg') 92% 0 / 60px 136px no-repeat;
+    animation: holiday-tree 2.4s step-end infinite;
+}
+
+@keyframes holiday-tree {
+    0% { background-position: 8% 0, 92% 0; }
+    50% { background-position: 8% -68px, 92% -68px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    header::after,
+    footer::after {
+        animation: none !important;
+    }
+}

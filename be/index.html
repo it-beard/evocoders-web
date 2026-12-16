@@ -38,6 +38,10 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="../css/styles.css">
     <link rel="stylesheet" href="../css/battleCity.css">
+    <!-- holiday: блок заполняет scripts/build-holiday.js — HOLIDAY=on|off npm run build -->
+    <link rel="stylesheet" href="../css/holiday.css">
+    <script src="../js/holiday.js" defer=""></script>
+    <!-- /holiday -->
 
     <!-- Google tag (gtag.js) -->
     <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-XQ7HP36MQF"></script>
@@ -597,6 +601,8 @@
         <div class="container">
             <h2>&gt;&gt; ЯК ДАЛУЧЫЦЦА?</h2>
             <p>Падпіска праз Tribute. Картка, Apple Pay, Google Pay ці крыпта. Доступ адкрываецца адразу пасля аплаты.</p>
+            <!-- После data-until (включительно) плашку прячет js/main.js -->
+            <p class="cta-promo" data-until="2027-01-10">Да 10&nbsp;студзеня&nbsp;— <strong>зніжка да 30%</strong> на падпіску</p>
             <div class="pricing-grid">
                 <div class="price-card">
                     <div class="price-plan">Месяц</div>

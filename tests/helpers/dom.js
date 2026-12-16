@@ -55,7 +55,7 @@ function runScriptFile(window, name) {
  * jsdom успевает выстрелить своим DOMContentLoaded до того, как мы подгрузим
  * скрипты, поэтому событие диспатчим вручную — ровно один раз.
  */
-export async function loadPage({ file = 'index.html', scripts = [], reduceMotion = true } = {}) {
+export async function loadPage({ file = 'index.html', scripts = [], reduceMotion = true, prepare } = {}) {
     const virtualConsole = new VirtualConsole();
     const jsErrors = [];
     virtualConsole.on('jsdomError', (err) => jsErrors.push(err));
@@ -85,6 +85,8 @@ export async function loadPage({ file = 'index.html', scripts = [], reduceMotion
         addEventListener() {}, removeEventListener() {},
         dispatchEvent() { return false; }
     });
+
+    if (prepare) prepare(window.document); // подправить разметку до запуска скриптов
 
     for (const name of ['i18n.js', ...scripts.filter((s) => s !== 'i18n.js')]) runScriptFile(window, name);
 

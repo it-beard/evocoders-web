@@ -41,6 +41,10 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="css/battleCity.css">
+    <!-- holiday: блок заполняет scripts/build-holiday.js — HOLIDAY=on|off npm run build -->
+    <link rel="stylesheet" href="css/holiday.css">
+    <script src="js/holiday.js" defer></script>
+    <!-- /holiday -->
 
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-XQ7HP36MQF"></script>
@@ -615,6 +619,10 @@
             <p>
                 Подписка через Tribute. Карта, Apple&nbsp;Pay, Google&nbsp;Pay или крипта. Доступ открывается сразу
                 после оплаты.
+            </p>
+            <!-- После data-until (включительно) плашку прячет js/main.js -->
+            <p class="cta-promo" data-until="2027-01-10">
+                До&nbsp;10&nbsp;января&nbsp;— <strong>скидка до&nbsp;30%</strong> на&nbsp;подписку
             </p>
             <div class="pricing-grid">
                 <div class="price-card">

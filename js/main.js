@@ -1,6 +1,11 @@
 document.addEventListener('DOMContentLoaded', function() {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    // Limited-time offers: drop [data-until="YYYY-MM-DD"] blocks once that day is over
+    document.querySelectorAll('[data-until]').forEach((el) => {
+        if (new Date() > new Date(`${el.dataset.until}T23:59:59`)) el.remove();
+    });
+
     const canvas = document.createElement('canvas');
     canvas.id = 'game-of-life-canvas';
     document.body.insertBefore(canvas, document.body.firstChild);

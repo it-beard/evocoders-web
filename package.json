@@ -7,6 +7,7 @@
   "scripts": {
     "test": "node --test tests/*.test.js",
     "test:watch": "node --test --watch tests/*.test.js",
+    "build": "node scripts/build-holiday.js && node scripts/build-i18n.js",
     "build:i18n": "node scripts/build-i18n.js"
   },
   "devDependencies": {

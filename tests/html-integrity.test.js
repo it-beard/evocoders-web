@@ -63,7 +63,8 @@ test('id, которые ищет JS лендинга, есть в размет�
 test('index.html подключает скрипты в рабочем порядке', () => {
     const srcs = [...docs['index.html'].querySelectorAll('script[src]')]
         .map((s) => s.getAttribute('src'))
-        .filter((s) => s.startsWith('js/'));
+        // holiday.js то есть, то нет (HOLIDAY=on|off) и ни от кого не зависит — см. holiday.test.js
+        .filter((s) => s.startsWith('js/') && s !== 'js/holiday.js');
 
     assert.deepEqual(srcs, [
         'js/i18n.js',
