@@ -41,8 +41,7 @@ for (const [file, months] of Object.entries(MONTHS)) {
             assert.equal(price('.promo-only.price-num'), first);
             assert.equal(price('.promo-only.price-badge'), `−${percent}%`);
             assert.ok(price('.promo-only.price-sub').includes(regular + '/'));
-            const coupon = doc.querySelector(`[data-coupon="${plan}"]`).parentElement.textContent;
-            assert.ok(coupon.includes(first) && coupon.endsWith(regular));
+            assert.ok(cards[i].querySelector(`.promo-only [data-coupon="${plan}"]`));
         }
     });
 
@@ -52,17 +51,14 @@ for (const [file, months] of Object.entries(MONTHS)) {
                 file, scripts: ['gameOfLife.js', 'main.js'],
                 prepare(doc) {
                     doc.defaultView.Date.now = () => Date.parse(instant);
-                    doc.querySelector('[data-plan="month"]').dataset.offer = 'https://launchpass.com/test-club/monthly';
-                    doc.querySelector('[data-coupon="month"]').textContent = 'TESTMONTH';
-                    doc.querySelector('[data-coupon="year"]').textContent = 'TESTYEAR';
                 }
             });
             t.after(() => page.close());
             const doc = page.document;
             assert.equal(doc.body.classList.contains('promo-active'), active);
             assert.equal(Boolean(doc.querySelector('.cta-promo:not([hidden])')), active);
-            assert.equal(doc.querySelector('[data-coupon="month"]').parentElement.hidden, false);
-            assert.equal(doc.querySelector('[data-coupon="year"]').parentElement.hidden, true);
+            assert.equal(doc.querySelectorAll('.price-card a[href]').length, 4);
+            assert.equal(doc.querySelectorAll('.promo-active .coupon-row.promo-only').length, active ? 2 : 0);
             assert.deepEqual(page.jsErrors, []);
         }
     });

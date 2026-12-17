@@ -1,37 +1,29 @@
-// Public offer links only. Keep the original Tribute links if LaunchPass isn't configured.
-function initLaunchPass() {
-    const panel = document.querySelector('.checkout-alt');
-    if (!panel) return;
-
-    const offerUrl = /^https:\/\/(?:www\.)?launchpass\.com\/[a-z0-9_-]+(?:\/[a-z0-9_-]+)?\/?$/i;
-    for (const link of panel.querySelectorAll('a[data-offer]')) {
-        const url = link.dataset.offer.trim();
-        if (!offerUrl.test(url)) continue;
-        link.href = url;
-        link.hidden = false;
-        panel.hidden = false;
-    }
-
-    if (!panel.hidden) {
-        // A coupon is advertised only after it has been verified for this offer in Stripe.
-        for (const code of panel.querySelectorAll('code[data-coupon]')) {
-            const plan = code.dataset.coupon;
-            if (code.textContent.trim() && panel.querySelector(`a[href][data-plan="${plan}"], a[href][data-plan="both"]`)) {
-                code.closest('p').hidden = false;
-                code.closest('.checkout-coupons').hidden = false;
+function initCouponCopy() {
+    for (const button of document.querySelectorAll('.copy-code')) {
+        const code = button.parentElement.querySelector('code');
+        const label = button.textContent;
+        let timer;
+        button.addEventListener('click', async () => {
+            try {
+                await navigator.clipboard.writeText(code.textContent.trim());
+                button.textContent = t('Скопировано');
+            } catch {
+                // In-app browsers may not allow the Clipboard API.
+                const range = document.createRange();
+                range.selectNodeContents(code);
+                const selection = window.getSelection();
+                selection.removeAllRanges();
+                selection.addRange(range);
+                button.textContent = t('Код выделен');
             }
-        }
-
-        // Let visitors see both methods before leaving the landing page.
-        document.querySelectorAll('.header-buy, .hero-cta a[href^="https://web.tribute.tg/"]').forEach(link => {
-            link.href = '#cta';
-            link.removeAttribute('target');
+            clearTimeout(timer);
+            timer = setTimeout(() => { button.textContent = label; }, 2500);
         });
     }
 }
 
 document.addEventListener('DOMContentLoaded', function() {
-    initLaunchPass();
+    initCouponCopy();
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // Include the entire final day, even for visitors in a different time zone.

@@ -152,7 +152,7 @@
             {
                 "@type": "Question",
                 "name": "Как оплатить подписку?",
-                "acceptedAnswer": { "@type": "Answer", "text": "Выбери срок и способ оплаты в разделе «Как вступить?». В Tribute можно заплатить картой, через Apple Pay, Google Pay или криптовалютой. Если деньги уже списались, не плати повторно. Напиши @iamitbeard в Telegram." }
+                "acceptedAnswer": { "@type": "Answer", "text": "Выбери срок и способ оплаты в разделе «Как вступить?». Картой можно заплатить через Stripe (LaunchPass) или Tribute. Tribute также принимает Apple Pay, Google Pay и криптовалюту. Если деньги уже списались, не плати повторно. Напиши @iamitbeard в Telegram." }
             }
         ]
     }
@@ -178,8 +178,7 @@
                 <a href="./" hreflang="ru" lang="ru" translate="no" title="Русский" aria-current="page">РУС</a>
                 <a href="be/" hreflang="be" lang="be" translate="no" title="Беларуская">БЕЛ</a>
             </nav>
-            <a href="https://web.tribute.tg/l/ge?utm_source=evocoders_landing&utm_medium=web&utm_content=header"
-                class="header-buy" target="_blank" rel="noopener noreferrer">
+            <a href="#cta" class="header-buy">
                 <span class="header-buy-price regular-only">€14</span>
                 <span class="header-buy-price promo-only">€9,80</span>
                 <span class="header-buy-label">Вступить</span>
@@ -228,8 +227,7 @@
             </div>
 
             <div class="hero-cta">
-                <a href="https://web.tribute.tg/l/ge?utm_source=evocoders_landing&utm_medium=web&utm_content=hero"
-                    class="btn">Вступить в&nbsp;клуб</a>
+                <a href="#cta" class="btn">Вступить в&nbsp;клуб</a>
                 <a href="#benefits" class="btn secondary">Что внутри&nbsp;↓</a>
             </div>
 
@@ -616,17 +614,15 @@
         </div>
     </section>
 
-    <section class="cta fade-in" id="cta">
+    <section class="cta" id="cta">
         <div class="container">
             <h2>&gt;&gt;&nbsp;КАК ВСТУПИТЬ?</h2>
-            <p>
-                Через Tribute можно заплатить картой, через Apple&nbsp;Pay, Google&nbsp;Pay или криптовалютой.
-            </p>
-            <!-- Цена продления остаётся в разметке. Срок акции по Варшаве. -->
+            <p class="payment-intro">Выбери срок и способ оплаты. Для оплаты картой через Stripe откроется LaunchPass.</p>
             <p class="cta-promo" data-until="2027-01-10" data-offset="+01:00" hidden>
                 <strong>Рождественская скидка до 10&nbsp;января включительно</strong><br>
-                В Tribute выбери «Праздничная распродажа!» и проверь сумму до оплаты.<br>
-                Акция заканчивается в полночь по времени Варшавы.
+                Для Stripe скопируй код своего тарифа, вставь его в LaunchPass и нажми Apply.
+                В Tribute выбери «Праздничная распродажа!».<br>
+                Проверь сумму до оплаты. Акция действует по времени Варшавы.
             </p>
             <div class="pricing-grid">
                 <div class="price-card">
@@ -636,8 +632,14 @@
                     <div class="price-sub promo-only">за первый месяц<br>далее €14/мес.</div>
                     <div class="price-num regular-only">€14</div>
                     <div class="price-sub regular-only">продлевается каждый месяц</div>
+                    <div class="coupon-row promo-only">
+                        <code data-coupon="month">EVO30M</code>
+                        <button type="button" class="copy-code" aria-live="polite">Скопировать</button>
+                    </div>
+                    <a class="btn" data-plan="month" href="https://www.launchpass.com/evocoders/club"
+                        aria-label="Оплатить месяц через Stripe">Stripe</a>
                     <a href="https://web.tribute.tg/l/ge?utm_source=evocoders_landing&utm_medium=web&utm_content=cta_month"
-                        class="btn">Вступить</a>
+                        class="btn secondary" aria-label="Оплатить месяц через Tribute">Tribute</a>
                 </div>
                 <div class="price-card featured">
                     <div class="price-badge regular-only">2&nbsp;месяца в&nbsp;подарок</div>
@@ -647,27 +649,20 @@
                     <div class="price-sub promo-only">за первый год<br>далее €140/год</div>
                     <div class="price-num regular-only">€140</div>
                     <div class="price-sub regular-only">≈&nbsp;€11.7 в&nbsp;месяц&nbsp;· выгода&nbsp;17%</div>
+                    <div class="coupon-row promo-only">
+                        <code data-coupon="year">EVO20Y</code>
+                        <button type="button" class="copy-code" aria-live="polite">Скопировать</button>
+                    </div>
+                    <a class="btn" data-plan="year" href="https://www.launchpass.com/evocoders/annual"
+                        aria-label="Оплатить год через Stripe">Stripe</a>
                     <a href="https://web.tribute.tg/l/ge?utm_source=evocoders_landing&utm_medium=web&utm_content=cta_year"
-                        class="btn">Вступить на&nbsp;год</a>
+                        class="btn secondary" aria-label="Оплатить год через Tribute">Tribute</a>
                 </div>
             </div>
-            <details class="checkout-alt" hidden>
-                <summary>Не проходит оплата в Tribute? <strong>Оплатить через Stripe</strong></summary>
-                <p>Подписку оформляет LaunchPass. После оплаты открой приглашение в Telegram на странице
-                    подтверждения или в письме от LaunchPass.</p>
-                <p>Уже есть подписка или платёж в обработке? Сначала <a href="https://telegram.me/iamitbeard">напиши Лексу</a>,
-                    чтобы избежать двойного списания.</p>
-                <div class="checkout-coupons promo-only" hidden>
-                    <p>До 10&nbsp;января включительно введи код в LaunchPass и проверь сумму до оплаты.</p>
-                    <p hidden><code data-coupon="month"></code> — первый месяц за €9,80 вместо €14</p>
-                    <p hidden><code data-coupon="year"></code> — первый год за €112 вместо €140</p>
-                </div>
-                <div class="checkout-offers">
-                    <a data-plan="month" data-offer="" hidden>€14 в месяц</a>
-                    <a data-plan="year" data-offer="" hidden>€140 в год</a>
-                    <a data-plan="both" data-offer="" hidden>Выбрать срок на LaunchPass</a>
-                </div>
-            </details>
+            <p class="payment-help">После оплаты через Stripe открой приглашение в Telegram на странице
+                подтверждения или в письме от LaunchPass.</p>
+            <p class="payment-help">Уже есть подписка или платёж в обработке? Сначала <a href="https://telegram.me/iamitbeard">напиши Лексу</a>,
+                чтобы избежать двойного списания.</p>
             <p class="cta-cancel">Отключить автопродление можно в сервисе, где ты оформил подписку.</p>
             <p class="cta-foot">
                 В Tribute можно подарить подписку другу или коллеге.
@@ -797,7 +792,7 @@
                     <summary>Как оплатить подписку?</summary>
                     <div class="faq-answer">
                         Выбери срок и способ оплаты в разделе <a href="#cta">«Как вступить?»</a>.
-                        В Tribute можно заплатить картой, через Apple&nbsp;Pay, Google&nbsp;Pay или криптовалютой.
+                        Картой можно заплатить через Stripe (LaunchPass) или Tribute. Tribute также принимает Apple&nbsp;Pay, Google&nbsp;Pay и криптовалюту.
                         Если деньги уже списались, не плати повторно. Напиши <a href="https://telegram.me/iamitbeard">@iamitbeard</a> в Telegram.
                     </div>
                 </details>
