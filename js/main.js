@@ -13,6 +13,15 @@ function initLaunchPass() {
     }
 
     if (!panel.hidden) {
+        // A coupon is advertised only after it has been verified for this offer in Stripe.
+        for (const code of panel.querySelectorAll('code[data-coupon]')) {
+            const plan = code.dataset.coupon;
+            if (code.textContent.trim() && panel.querySelector(`a[href][data-plan="${plan}"], a[href][data-plan="both"]`)) {
+                code.closest('p').hidden = false;
+                code.closest('.checkout-coupons').hidden = false;
+            }
+        }
+
         // Let visitors see both methods before leaving the landing page.
         document.querySelectorAll('.header-buy, .hero-cta a[href^="https://web.tribute.tg/"]').forEach(link => {
             link.href = '#cta';
@@ -25,9 +34,20 @@ document.addEventListener('DOMContentLoaded', function() {
     initLaunchPass();
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // Limited-time offers: drop [data-until="YYYY-MM-DD"] blocks once that day is over
+    // Include the entire final day, even for visitors in a different time zone.
     document.querySelectorAll('[data-until]').forEach((el) => {
-        if (new Date() > new Date(`${el.dataset.until}T23:59:59`)) el.remove();
+        const end = Date.parse(`${el.dataset.until}T23:59:59.999${el.dataset.offset || ''}`) + 1;
+        function refresh() {
+            const left = end - Date.now();
+            if (!(left > 0)) {
+                el.remove();
+                return;
+            }
+            el.hidden = false;
+            // Browsers cap long timeouts. Recheck daily for tabs left open.
+            setTimeout(refresh, Math.min(left, 86400000));
+        }
+        refresh();
     });
 
     const canvas = document.createElement('canvas');

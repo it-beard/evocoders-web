@@ -100,7 +100,9 @@ for (const fact of FACTS) {
 }
 
 test('цены совпадают в разметке и в JSON-LD', () => {
-    const inMarkup = [...new Set(html.match(/€\s?[\d.]+/g).map((s) => s.replace(/\s/g, '')))].sort();
+    const regular = staticDoc.body.cloneNode(true);
+    regular.querySelectorAll('.promo-only').forEach(el => el.remove());
+    const inMarkup = [...new Set(regular.textContent.match(/€\s?[\d.,]+/g).map((s) => s.replace(/\s/g, '')))].sort();
     assert.deepEqual(inMarkup, ['€11.7', '€14', '€140'], 'на странице появилась новая цена');
 
     const offers = [...html.matchAll(/"price":\s*"(\d+)"/g)].map((m) => m[1]);

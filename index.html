@@ -232,7 +232,7 @@
 
             <p class="hero-latest">
                 <span class="hero-latest-dot" aria-hidden="true"></span>
-                Последнее событие: <span id="hero-latest-text">Late&nbsp;Coffee №7&nbsp;— 3&nbsp;декабря 2026</span>
+                Последнее событие: <span id="hero-latest-text">Созвон №47&nbsp;— 7&nbsp;декабря 2026</span>
             </p>
 
             <p class="hero-audience">
@@ -456,10 +456,10 @@
             <!-- Статичная сводка архива: дублирует данные из js/archive.js, чтобы цифры были видны
                  поисковым и ИИ-краулерам без JS; при загрузке скрипт пересчитывает её из данных. -->
             <p class="archive-summary fade-in" id="archive-summary">
-                С 2024 года в архиве: <strong>42 воркшопа</strong>, <strong>44 клубных созвона</strong>, <strong>8
+                С 2024 года в архиве: <strong>42 воркшопа</strong>, <strong>45 клубных созвонов</strong>, <strong>8
                     выпусков Late Coffee</strong>, <strong>9 интервью</strong>, <strong>26 обзоров</strong>, <strong>16
                     встреч книжного клуба</strong>, <strong>8 обучалок</strong> и <strong>3 доклада</strong> — всего
-                <strong>156 записей</strong>.
+                <strong>157 записей</strong>.
             </p>
             <div class="archive-shell fade-in">
                 <div class="archive-tabs" id="archive-tabs" role="tablist"></div>
@@ -619,23 +619,30 @@
             <p>
                 Через Tribute можно заплатить картой, через Apple&nbsp;Pay, Google&nbsp;Pay или криптовалютой.
             </p>
-            <!-- После data-until (включительно) плашку прячет js/main.js -->
-            <p class="cta-promo" data-until="2027-01-10">
-                До&nbsp;10&nbsp;января&nbsp;— <strong>скидка до&nbsp;30%</strong> в&nbsp;Tribute
+            <!-- Цена продления остаётся в разметке. Срок акции по Варшаве. -->
+            <p class="cta-promo" data-until="2027-01-10" data-offset="+01:00" hidden>
+                <strong>Рождественская скидка в Tribute</strong><br>
+                До 10&nbsp;января включительно по времени Варшавы
             </p>
             <div class="pricing-grid">
                 <div class="price-card">
+                    <div class="price-badge promo-only">−30%</div>
                     <div class="price-plan">Месяц</div>
-                    <div class="price-num">€14</div>
-                    <div class="price-sub">продлевается каждый месяц</div>
+                    <div class="price-num promo-only">€9,80</div>
+                    <div class="price-sub promo-only">за первый месяц, далее €14/мес.</div>
+                    <div class="price-num regular-only">€14</div>
+                    <div class="price-sub regular-only">продлевается каждый месяц</div>
                     <a href="https://web.tribute.tg/l/ge?utm_source=evocoders_landing&utm_medium=web&utm_content=cta_month"
                         class="btn">Вступить</a>
                 </div>
                 <div class="price-card featured">
-                    <div class="price-badge">2&nbsp;месяца в&nbsp;подарок</div>
+                    <div class="price-badge regular-only">2&nbsp;месяца в&nbsp;подарок</div>
+                    <div class="price-badge promo-only">−20%</div>
                     <div class="price-plan">Год</div>
-                    <div class="price-num">€140</div>
-                    <div class="price-sub">≈&nbsp;€11.7 в&nbsp;месяц&nbsp;· выгода&nbsp;17%</div>
+                    <div class="price-num promo-only">€112</div>
+                    <div class="price-sub promo-only">за первый год, далее €140/год</div>
+                    <div class="price-num regular-only">€140</div>
+                    <div class="price-sub regular-only">≈&nbsp;€11.7 в&nbsp;месяц&nbsp;· выгода&nbsp;17%</div>
                     <a href="https://web.tribute.tg/l/ge?utm_source=evocoders_landing&utm_medium=web&utm_content=cta_year"
                         class="btn">Вступить на&nbsp;год</a>
                 </div>
@@ -646,6 +653,11 @@
                     подтверждения или в письме от LaunchPass.</p>
                 <p>Уже есть подписка или платёж в обработке? Сначала <a href="https://telegram.me/iamitbeard">напиши Лексу</a>,
                     чтобы избежать двойного списания.</p>
+                <div class="checkout-coupons promo-only" hidden>
+                    <p>До 10&nbsp;января включительно введи код в LaunchPass и проверь сумму до оплаты.</p>
+                    <p hidden><code data-coupon="month"></code> — первый месяц за €9,80 вместо €14</p>
+                    <p hidden><code data-coupon="year"></code> — первый год за €112 вместо €140</p>
+                </div>
                 <div class="checkout-offers">
                     <a data-plan="month" data-offer="" hidden>€14 в месяц</a>
                     <a data-plan="year" data-offer="" hidden>€140 в год</a>

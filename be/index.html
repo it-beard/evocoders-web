@@ -212,6 +212,7 @@
     "Обучалки": "Навучалкі",
     "Доклады": "Даклады",
     "января | февраля | марта | апреля | мая | июня | июля | августа | сентября | октября | ноября | декабря": "студзеня | лютага | сакавіка | красавіка | мая | чэрвеня | ліпеня | жніўня | верасня | кастрычніка | лістапада | снежня",
+    "Созвон №{n}": "Сазвон №{n}",
     "воркшоп | воркшопа | воркшопов": "воркшоп | воркшопы | воркшопаў",
     "клубный созвон | клубных созвона | клубных созвонов": "клубны сазвон | клубныя сазвоны | клубных сазвонаў",
     "выпуск Late Coffee | выпуска Late Coffee | выпусков Late Coffee": "выпуск Late Coffee | выпускі Late Coffee | выпускаў Late Coffee",
@@ -291,7 +292,7 @@
 
             <p class="hero-latest">
                 <span class="hero-latest-dot" aria-hidden="true"></span>
-                Апошняя падзея: <span id="hero-latest-text">Late Coffee №7 — 3 снежня 2026</span>
+                Апошняя падзея: <span id="hero-latest-text">Сазвон №47 — 7 снежня 2026</span>
             </p>
 
             <p class="hero-audience">Для распрацоўшчыкаў, інжынераў, тэсціроўшчыкаў, дызайнераў&nbsp;— усіх, хто піша ці хоча пісаць код у&nbsp;пары з&nbsp;ШІ.</p>
@@ -481,7 +482,7 @@
             <p class="archive-intro fade-in">Кожнае мерапрыемства запісваецца і застаецца даступным удзельнікам клуба. Ніжэй — спіс таго, што мы ўжо зрабілі. Абяры тып кантэнту і пагартай проста тут.</p>
             <!-- Статичная сводка архива: дублирует данные из js/archive.js, чтобы цифры были видны
                  поисковым и ИИ-краулерам без JS; при загрузке скрипт пересчитывает её из данных. -->
-            <p class="archive-summary fade-in" id="archive-summary">З 2024 года ў архіве: <strong>42 воркшопы</strong>, <strong>44 клубныя сазвоны</strong>, <strong>8 выпускаў Late Coffee</strong>, <strong>9 інтэрв’ю</strong>, <strong>26 аглядаў</strong>, <strong>16 сустрэч кніжнага клуба</strong>, <strong>8 навучалак</strong> і <strong>3 даклады</strong> — усяго <strong>156 запісаў</strong>.</p>
+            <p class="archive-summary fade-in" id="archive-summary">З 2024 года ў архіве: <strong>42 воркшопы</strong>, <strong>45 клубных сазвонаў</strong>, <strong>8 выпускаў Late Coffee</strong>, <strong>9 інтэрв’ю</strong>, <strong>26 аглядаў</strong>, <strong>16 сустрэч кніжнага клуба</strong>, <strong>8 навучалак</strong> і <strong>3 даклады</strong> — усяго <strong>157 запісаў</strong>.</p>
             <div class="archive-shell fade-in">
                 <div class="archive-tabs" id="archive-tabs" role="tablist"></div>
                 <!-- lang="ru": названия записей не переводим — это заголовки русскоязычных событий -->
@@ -601,20 +602,26 @@
         <div class="container">
             <h2>&gt;&gt; ЯК ДАЛУЧЫЦЦА?</h2>
             <p>У&nbsp;Tribute можна заплаціць карткай, праз Apple Pay, Google Pay ці крыптавалютай.</p>
-            <!-- После data-until (включительно) плашку прячет js/main.js -->
-            <p class="cta-promo" data-until="2027-01-10">Да 10&nbsp;студзеня&nbsp;— <strong>зніжка да 30%</strong> у&nbsp;Tribute</p>
+            <!-- Цена продления остаётся в разметке. Срок акции по Варшаве. -->
+            <p class="cta-promo" data-until="2027-01-10" data-offset="+01:00" hidden=""><strong>Калядная зніжка ў&nbsp;Tribute</strong><br>Да 10&nbsp;студзеня ўключна паводле варшаўскага часу</p>
             <div class="pricing-grid">
                 <div class="price-card">
+                    <div class="price-badge promo-only">−30%</div>
                     <div class="price-plan">Месяц</div>
-                    <div class="price-num">€14</div>
-                    <div class="price-sub">падаўжаецца кожны месяц</div>
+                    <div class="price-num promo-only">€9,80</div>
+                    <div class="price-sub promo-only">за першы месяц, далей €14/мес.</div>
+                    <div class="price-num regular-only">€14</div>
+                    <div class="price-sub regular-only">падаўжаецца кожны месяц</div>
                     <a href="https://web.tribute.tg/l/ge?utm_source=evocoders_landing&amp;utm_medium=web&amp;utm_content=cta_month" class="btn">Далучыцца</a>
                 </div>
                 <div class="price-card featured">
-                    <div class="price-badge">2&nbsp;месяцы ў&nbsp;падарунак</div>
+                    <div class="price-badge regular-only">2&nbsp;месяцы ў&nbsp;падарунак</div>
+                    <div class="price-badge promo-only">−20%</div>
                     <div class="price-plan">Год</div>
-                    <div class="price-num">€140</div>
-                    <div class="price-sub">≈ €11.7&nbsp;на месяц · выгада 17%</div>
+                    <div class="price-num promo-only">€112</div>
+                    <div class="price-sub promo-only">за першы год, далей €140/год</div>
+                    <div class="price-num regular-only">€140</div>
+                    <div class="price-sub regular-only">≈ €11.7&nbsp;на месяц · выгада 17%</div>
                     <a href="https://web.tribute.tg/l/ge?utm_source=evocoders_landing&amp;utm_medium=web&amp;utm_content=cta_year" class="btn">Далучыцца на год</a>
                 </div>
             </div>
@@ -622,6 +629,11 @@
                 <summary>Не праходзіць аплата ў Tribute? <strong>Аплаціць праз Stripe</strong></summary>
                 <p>Падпіску афармляе LaunchPass. Пасля аплаты адкрый запрашэнне ў Telegram на старонцы пацвярджэння або ў лісце ад LaunchPass.</p>
                 <p>Ужо ёсць падпіска або плацеж яшчэ апрацоўваецца? Спачатку <a href="https://telegram.me/iamitbeard">напішы Лексу</a>, каб не заплаціць двойчы.</p>
+                <div class="checkout-coupons promo-only" hidden="">
+                    <p>Да 10&nbsp;студзеня ўключна ўвядзі код у&nbsp;LaunchPass і&nbsp;правер суму перад аплатай.</p>
+                    <p hidden=""><code data-coupon="month"></code> — першы месяц за €9,80 замест €14</p>
+                    <p hidden=""><code data-coupon="year"></code> — першы год за €112 замест €140</p>
+                </div>
                 <div class="checkout-offers">
                     <a data-plan="month" data-offer="" hidden="">€14 на месяц</a>
                     <a data-plan="year" data-offer="" hidden="">€140 на год</a>
@@ -941,6 +953,7 @@
     <script src="../js/battleCityLauncher.js"></script>
     <script src="../js/archive.js"></script>
     <script src="../js/main.js"></script>
+
 
 
 </body></html>

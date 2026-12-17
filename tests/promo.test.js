@@ -22,6 +22,44 @@ for (const [file, months] of Object.entries(MONTHS)) {
             assert.ok(text.includes(`${day} ${months[month - 1]}`), `data-until=${el.dataset.until}, а в тексте: ${text}`);
         }
     });
+
+    test(`${file}: скидки первого периода не меняют цены продления`, () => {
+        const doc = parseStatic(file);
+        const cards = [...doc.querySelectorAll('.price-card')];
+        assert.equal(cards.length, 2);
+        for (const [i, plan, cents, percent] of [[0, 'month', 1400, 30], [1, 'year', 14000, 20]]) {
+            const price = (selector) => cards[i].querySelector(selector).textContent;
+            const regular = '€' + cents / 100;
+            const first = '€' + (cents * (100 - percent) / 10000).toLocaleString('de-DE',
+                { minimumFractionDigits: i === 0 ? 2 : 0 });
+            assert.equal(price('.regular-only.price-num'), regular);
+            assert.equal(price('.promo-only.price-num'), first);
+            assert.equal(price('.promo-only.price-badge'), `−${percent}%`);
+            assert.ok(price('.promo-only.price-sub').includes(regular + '/'));
+            const coupon = doc.querySelector(`[data-coupon="${plan}"]`).parentElement.textContent;
+            assert.ok(coupon.includes(first) && coupon.endsWith(regular));
+        }
+    });
+
+    test(`${file}: акция заканчивается в полночь 11 января по Варшаве во всех часовых поясах`, async t => {
+        for (const [instant, active] of [['2027-01-10T22:59:59.999Z', true], ['2027-01-10T23:00:00Z', false]]) {
+            const page = await loadPage({
+                file, scripts: ['gameOfLife.js', 'main.js'],
+                prepare(doc) {
+                    doc.defaultView.Date.now = () => Date.parse(instant);
+                    doc.querySelector('[data-plan="month"]').dataset.offer = 'https://launchpass.com/test-club/monthly';
+                    doc.querySelector('[data-coupon="month"]').textContent = 'TESTMONTH';
+                    doc.querySelector('[data-coupon="year"]').textContent = 'TESTYEAR';
+                }
+            });
+            t.after(() => page.close());
+            const doc = page.document;
+            assert.equal(Boolean(doc.querySelector('.cta-promo:not([hidden])')), active);
+            assert.equal(doc.querySelector('[data-coupon="month"]').parentElement.hidden, false);
+            assert.equal(doc.querySelector('[data-coupon="year"]').parentElement.hidden, true);
+            assert.deepEqual(page.jsErrors, []);
+        }
+    });
 }
 
 test('акция видна весь последний день и исчезает на следующий', async () => {

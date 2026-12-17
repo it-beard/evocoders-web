@@ -1966,6 +1966,22 @@ header .terminal-title {
     text-shadow: 0 0 8px rgba(0, 255, 65, 0.5);
 }
 
+.cta .promo-only,
+.cta-promo:not([hidden]) ~ .pricing-grid .regular-only {
+    display: none;
+}
+
+.cta-promo:not([hidden]) ~ .pricing-grid .promo-only,
+.cta-promo:not([hidden]) ~ .checkout-alt .checkout-coupons:not([hidden]) {
+    display: block;
+}
+
+.checkout-coupons code {
+    color: var(--retro-green);
+    font-weight: bold;
+    user-select: all;
+}
+
 .cta .cta-foot {
     margin-top: 28px;
     margin-bottom: 0;
