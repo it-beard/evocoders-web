@@ -1,4 +1,28 @@
+// Public offer links only. Keep the original Tribute links if LaunchPass isn't configured.
+function initLaunchPass() {
+    const panel = document.querySelector('.checkout-alt');
+    if (!panel) return;
+
+    const offerUrl = /^https:\/\/(?:www\.)?launchpass\.com\/[a-z0-9_-]+(?:\/[a-z0-9_-]+)?\/?$/i;
+    for (const link of panel.querySelectorAll('a[data-offer]')) {
+        const url = link.dataset.offer.trim();
+        if (!offerUrl.test(url)) continue;
+        link.href = url;
+        link.hidden = false;
+        panel.hidden = false;
+    }
+
+    if (!panel.hidden) {
+        // Let visitors see both methods before leaving the landing page.
+        document.querySelectorAll('.header-buy, .hero-cta a[href^="https://web.tribute.tg/"]').forEach(link => {
+            link.href = '#cta';
+            link.removeAttribute('target');
+        });
+    }
+}
+
 document.addEventListener('DOMContentLoaded', function() {
+    initLaunchPass();
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // Limited-time offers: drop [data-until="YYYY-MM-DD"] blocks once that day is over
@@ -96,6 +120,8 @@ document.addEventListener('DOMContentLoaded', function() {
     window.addEventListener('resize', revealAboveFold);
     
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        // Native navigation keeps the fragment and moves keyboard navigation to the prices.
+        if (anchor.hash === '#cta') return;
         anchor.addEventListener('click', function (e) {
             e.preventDefault();
             const target = document.querySelector(this.getAttribute('href'));

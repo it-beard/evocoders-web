@@ -152,7 +152,7 @@
             {
                 "@type": "Question",
                 "name": "Как оплатить подписку?",
-                "acceptedAnswer": { "@type": "Answer", "text": "Оплата через сервис Tribute и его официального Telegram-бота. Принимаются банковские карты, Apple Pay, Google Pay и крипта. Клуб доступен из любой страны мира. Подписку можно отменить в один клик в любой момент — доступ сохранится до конца оплаченного периода." }
+                "acceptedAnswer": { "@type": "Answer", "text": "Выбери срок и способ оплаты в разделе «Как вступить?». В Tribute можно заплатить картой, через Apple Pay, Google Pay или криптовалютой. Если деньги уже списались, не плати повторно. Напиши @iamitbeard в Telegram." }
             }
         ]
     }
@@ -617,12 +617,11 @@
         <div class="container">
             <h2>&gt;&gt;&nbsp;КАК ВСТУПИТЬ?</h2>
             <p>
-                Подписка через Tribute. Карта, Apple&nbsp;Pay, Google&nbsp;Pay или крипта. Доступ открывается сразу
-                после оплаты.
+                Через Tribute можно заплатить картой, через Apple&nbsp;Pay, Google&nbsp;Pay или криптовалютой.
             </p>
             <!-- После data-until (включительно) плашку прячет js/main.js -->
             <p class="cta-promo" data-until="2027-01-10">
-                До&nbsp;10&nbsp;января&nbsp;— <strong>скидка до&nbsp;30%</strong> на&nbsp;подписку
+                До&nbsp;10&nbsp;января&nbsp;— <strong>скидка до&nbsp;30%</strong> в&nbsp;Tribute
             </p>
             <div class="pricing-grid">
                 <div class="price-card">
@@ -641,10 +640,21 @@
                         class="btn">Вступить на&nbsp;год</a>
                 </div>
             </div>
-            <p class="cta-cancel">Отмена подписки&nbsp;— в&nbsp;один клик в&nbsp;любой момент, без&nbsp;скрытых
-                списаний.</p>
+            <details class="checkout-alt" hidden>
+                <summary>Не проходит оплата в Tribute? <strong>Оплатить через Stripe</strong></summary>
+                <p>Подписку оформляет LaunchPass. После оплаты открой приглашение в Telegram на странице
+                    подтверждения или в письме от LaunchPass.</p>
+                <p>Уже есть подписка или платёж в обработке? Сначала <a href="https://telegram.me/iamitbeard">напиши Лексу</a>,
+                    чтобы избежать двойного списания.</p>
+                <div class="checkout-offers">
+                    <a data-plan="month" data-offer="" hidden>€14 в месяц</a>
+                    <a data-plan="year" data-offer="" hidden>€140 в год</a>
+                    <a data-plan="both" data-offer="" hidden>Выбрать срок на LaunchPass</a>
+                </div>
+            </details>
+            <p class="cta-cancel">Отключить автопродление можно в сервисе, где ты оформил подписку.</p>
             <p class="cta-foot">
-                Можно подарить подписку другу или коллеге.
+                В Tribute можно подарить подписку другу или коллеге.
                 Приобретая, ты соглашаешься с <a href="rules.html">правилами клуба</a>.
             </p>
         </div>
@@ -770,10 +780,9 @@
                 <details class="faq-item fade-in">
                     <summary>Как оплатить подписку?</summary>
                     <div class="faq-answer">
-                        Оплата через сервис&nbsp;Tribute и его официального Telegram-бота. Принимаются банковские карты,
-                        Apple&nbsp;Pay, Google&nbsp;Pay и крипта. Клуб доступен из&nbsp;любой страны мира&nbsp;—
-                        участники из&nbsp;десятков стран. Подписку можно отменить в&nbsp;один клик в&nbsp;любой
-                        момент&nbsp;— доступ сохранится до&nbsp;конца оплаченного периода.
+                        Выбери срок и способ оплаты в разделе <a href="#cta">«Как вступить?»</a>.
+                        В Tribute можно заплатить картой, через Apple&nbsp;Pay, Google&nbsp;Pay или криптовалютой.
+                        Если деньги уже списались, не плати повторно. Напиши <a href="https://telegram.me/iamitbeard">@iamitbeard</a> в Telegram.
                     </div>
                 </details>
 

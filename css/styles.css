@@ -3047,6 +3047,65 @@ footer i.battle-city {
     font-size: 1.15rem;
 }
 
+.checkout-alt {
+    max-width: 640px;
+    margin: 30px auto 0;
+    border: 2px solid var(--border-color);
+    background: var(--retro-dark);
+}
+
+.checkout-alt summary {
+    cursor: pointer;
+    padding: 14px 16px;
+    font-size: 1.1rem;
+}
+
+.checkout-alt[open] summary {
+    margin-bottom: 14px;
+    border-bottom: 1px dashed var(--border-color);
+}
+
+.checkout-alt strong, .checkout-alt a {
+    color: var(--retro-cyan);
+}
+
+.checkout-alt strong {
+    display: inline-block;
+    border-bottom: 1px dashed;
+}
+
+.checkout-alt summary:hover strong, .checkout-alt a:hover {
+    color: var(--retro-green);
+}
+
+.checkout-alt p {
+    margin: 0 18px 14px;
+    font-size: 1rem;
+    line-height: 1.55;
+}
+
+.checkout-offers {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 4px 16px 20px;
+}
+
+.checkout-offers a {
+    flex: 1 1 160px;
+    max-width: 320px;
+    padding: 9px 14px;
+    border: 2px solid currentColor;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.checkout-alt :focus-visible {
+    outline: 3px solid var(--retro-green);
+    outline-offset: 3px;
+}
+
 .cta .cta-cancel {
     margin: 30px auto 0;
     font-size: 1.05rem;
