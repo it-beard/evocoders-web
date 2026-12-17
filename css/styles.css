@@ -1966,13 +1966,12 @@ header .terminal-title {
     text-shadow: 0 0 8px rgba(0, 255, 65, 0.5);
 }
 
-.cta .promo-only,
-.cta-promo:not([hidden]) ~ .pricing-grid .regular-only {
+.promo-only,
+body.promo-active .regular-only {
     display: none;
 }
 
-.cta-promo:not([hidden]) ~ .pricing-grid .promo-only,
-.cta-promo:not([hidden]) ~ .checkout-alt .checkout-coupons:not([hidden]) {
+body.promo-active .promo-only:not([hidden]) {
     display: block;
 }
 

@@ -27,6 +27,11 @@ for (const [file, months] of Object.entries(MONTHS)) {
         const doc = parseStatic(file);
         const cards = [...doc.querySelectorAll('.price-card')];
         assert.equal(cards.length, 2);
+        assert.match(doc.querySelector('.cta-promo').textContent, /«Праздничная распродажа!»/);
+        for (const selector of ['.header-buy-price', '.hero-stat-num']) {
+            assert.equal(doc.querySelector(selector + '.promo-only').textContent, '€9,80');
+            assert.equal(doc.querySelector(selector + '.regular-only').textContent, '€14');
+        }
         for (const [i, plan, cents, percent] of [[0, 'month', 1400, 30], [1, 'year', 14000, 20]]) {
             const price = (selector) => cards[i].querySelector(selector).textContent;
             const regular = '€' + cents / 100;
@@ -54,6 +59,7 @@ for (const [file, months] of Object.entries(MONTHS)) {
             });
             t.after(() => page.close());
             const doc = page.document;
+            assert.equal(doc.body.classList.contains('promo-active'), active);
             assert.equal(Boolean(doc.querySelector('.cta-promo:not([hidden])')), active);
             assert.equal(doc.querySelector('[data-coupon="month"]').parentElement.hidden, false);
             assert.equal(doc.querySelector('[data-coupon="year"]').parentElement.hidden, true);

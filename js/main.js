@@ -39,6 +39,9 @@ document.addEventListener('DOMContentLoaded', function() {
         const end = Date.parse(`${el.dataset.until}T23:59:59.999${el.dataset.offset || ''}`) + 1;
         function refresh() {
             const left = end - Date.now();
+            if (el.classList.contains('cta-promo')) {
+                document.body.classList.toggle('promo-active', left > 0);
+            }
             if (!(left > 0)) {
                 el.remove();
                 return;
