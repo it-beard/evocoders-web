@@ -11,7 +11,7 @@ test.after(() => archive.page.close());
  */
 const EXPECTED = {
     workshops:  { label: 'Воркшопы',      icon: 'fas fa-flask-vial',                count: 42 },
-    clubcalls:  { label: 'Созвоны',       icon: 'fas fa-headset',                   count: 44 },
+    clubcalls:  { label: 'Созвоны',       icon: 'fas fa-headset',                   count: 45 },
     latecoffee: { label: 'Late Coffee',   icon: 'fas fa-mug-hot',                   count: 8  },
     interviews: { label: 'Интервью',      icon: 'fas fa-microphone',                count: 9  },
     reviews:    { label: 'Обзоры',        icon: 'fas fa-magnifying-glass-chart',    count: 26 },
@@ -20,7 +20,7 @@ const EXPECTED = {
     talks:      { label: 'Доклады',       icon: 'fas fa-person-chalkboard',         count: 3  }
 };
 
-const TOTAL = 156;
+const TOTAL = 157;
 
 test('порядок вкладок зафиксирован', () => {
     assert.deepEqual(archive.order, Object.keys(EXPECTED));

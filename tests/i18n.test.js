@@ -118,6 +118,7 @@ for (const lang of LANGS) {
             }
             assert.notEqual(text(page.document, 'archive-summary'), text(ru.document, 'archive-summary'),
                 'сводка архива осталась русской');
+            assert.doesNotMatch(text(page.document, 'hero-latest-text'), /Созвон/, 'бейдж остался русским');
         } finally {
             ru.close();
             page.close();
