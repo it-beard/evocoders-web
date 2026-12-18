@@ -29,10 +29,18 @@ document.addEventListener('DOMContentLoaded', function() {
     // Include the entire final day, even for visitors in a different time zone.
     document.querySelectorAll('[data-until]').forEach((el) => {
         const end = Date.parse(`${el.dataset.until}T23:59:59.999${el.dataset.offset || ''}`) + 1;
+        const promoLinks = el.classList.contains('cta-promo')
+            ? Array.from(document.querySelectorAll('#cta a[data-promo-href]'), link => ({
+                link, regularHref: link.href
+            }))
+            : [];
         function refresh() {
             const left = end - Date.now();
             if (el.classList.contains('cta-promo')) {
                 document.body.classList.toggle('promo-active', left > 0);
+                for (const { link, regularHref } of promoLinks) {
+                    link.href = left > 0 ? link.dataset.promoHref : regularHref;
+                }
             }
             if (!(left > 0)) {
                 el.remove();

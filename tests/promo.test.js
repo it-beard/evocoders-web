@@ -27,7 +27,7 @@ for (const [file, months] of Object.entries(MONTHS)) {
         const doc = parseStatic(file);
         const cards = [...doc.querySelectorAll('.price-card')];
         assert.equal(cards.length, 2);
-        assert.match(doc.querySelector('.cta-promo').textContent, /«Праздничная распродажа!»/);
+        assert.match(doc.querySelector('.cta-promo').textContent, /Tribute (сразу откроет|адразу адкрые)/);
         for (const selector of ['.header-buy-price', '.hero-stat-num']) {
             assert.equal(doc.querySelector(selector + '.promo-only').textContent, '€9,80');
             assert.equal(doc.querySelector(selector + '.regular-only').textContent, '€14');
@@ -58,6 +58,12 @@ for (const [file, months] of Object.entries(MONTHS)) {
             assert.equal(doc.body.classList.contains('promo-active'), active);
             assert.equal(Boolean(doc.querySelector('.cta-promo:not([hidden])')), active);
             assert.equal(doc.querySelectorAll('.price-card a[href]').length, 4);
+            for (const [term, id] of [['month', 's1gIy'], ['year', 's1gwU']]) {
+                const card = doc.querySelector(`[data-plan="${term}"]`).closest('.price-card');
+                assert.equal(card.querySelector('a.secondary').href, active
+                    ? 'https://t.me/tribute/app?startapp=' + id
+                    : 'https://web.tribute.tg/l/ge?utm_source=evocoders_landing&utm_medium=web&utm_content=cta_' + term);
+            }
             assert.equal(doc.querySelectorAll('.promo-active .coupon-row.promo-only').length, active ? 2 : 0);
             assert.deepEqual(page.jsErrors, []);
         }
