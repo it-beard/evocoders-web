@@ -146,7 +146,7 @@ export function scriptKeys(file) {
     return { keys, dynamicCalls: calls - keys.length };
 }
 
-const pageScripts = (doc) => [...doc.querySelectorAll('script[src^="js/"]')].map((s) => s.getAttribute('src').slice(3));
+const pageScripts = (doc) => [...doc.querySelectorAll('script[src^="js/"]')].map((s) => s.getAttribute('src').slice(3).split(/[?#]/)[0]);
 
 /* ───────────────────────────── перевод страницы ───────────────────────────── */
 
